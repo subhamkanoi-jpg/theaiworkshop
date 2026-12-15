@@ -1,8 +1,8 @@
 # Learn AI in Kolkata | Offline Workshop in Salt Lake
 
-Learn AI in Kolkata, one practical project at a time. Next: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026. Salt Lake, offline, ₹699.
+Learn AI in Kolkata through practical offline workshops. Bookings closed. The next workshop date has not been announced.
 
-Sunday, 25 October 2026, 12:00 PM – 4:00 PM. Salt Lake, Kolkata. 50 seats. ₹699.
+Sunday, 25 October 2026, 12:00 PM – 4:00 PM. Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.
 
 Our first workshop in June 2026 was about making websites and hosting them; in September 2026 the session was AI video ads. Each workshop stands alone; no earlier session is required.
 

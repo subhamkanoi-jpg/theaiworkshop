@@ -7,6 +7,7 @@ import { KitchenRule } from "@/components/KitchenRule";
 import { ReserveButton } from "@/components/ReserveButton";
 import { RunRail } from "@/components/RunRail";
 import {
+  BOOKING_CLOSED,
   WORKSHOP_DATE_LABEL,
   WORKSHOP_DATE_SHORT,
   WORKSHOP_DOOR_LABEL,
@@ -47,7 +48,7 @@ export default function App() {
       <div className="border-b border-border bg-[#16120f] text-[#f4eee4]">
         <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-6">
           <p className="text-center text-[11px] font-bold uppercase tracking-[0.12em] sm:text-xs">
-            Offline<span className="text-[#e8a090]"> · </span>Salt Lake, Kolkata
+            {BOOKING_CLOSED ? "Past workshop" : "Offline"}<span className="text-[#e8a090]"> · </span>Salt Lake, Kolkata
             <span className="text-[#e8a090]"> · </span>Sun {WORKSHOP_DATE_SHORT}
             <span className="text-[#e8a090]"> · </span>
             {WORKSHOP_TIME_LABEL}
@@ -81,7 +82,7 @@ export default function App() {
                 </a>
               </div>
               <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-medium text-muted-foreground">
-                <li>{TOTAL_SEATS} seats</li>
+                <li>{BOOKING_CLOSED ? "Bookings closed" : `${TOTAL_SEATS} seats`}</li>
                 <li aria-hidden>·</li>
                 <li>Tables of 8</li>
                 <li aria-hidden>·</li>
@@ -312,7 +313,9 @@ export default function App() {
       >
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="invite-card rounded-2xl border border-border bg-card p-6 text-card-foreground sm:p-9">
-            <p className="flex flex-wrap items-baseline gap-3">
+            {BOOKING_CLOSED ? (
+              <h2 id="ticket-heading" className="font-serif text-4xl font-semibold">Bookings closed</h2>
+            ) : <p className="flex flex-wrap items-baseline gap-3">
               <span
                 id="ticket-heading"
                 className="font-serif text-5xl font-semibold text-primary sm:text-6xl"
@@ -322,7 +325,7 @@ export default function App() {
               <span className="text-xl text-muted-foreground line-through">
                 {inr(MARKET_VALUE)}
               </span>
-            </p>
+            </p>}
             <p className="mt-3 text-base text-muted-foreground">
               {WORKSHOP_DATE_LABEL} · {WORKSHOP_TIME_LABEL}
             </p>
@@ -332,7 +335,7 @@ export default function App() {
                 label={`Reserve · ${inr(PRICE)}`}
               />
             </div>
-            <ul className="mt-7 flex flex-wrap gap-2 border-t border-border pt-6 text-sm text-muted-foreground">
+            {!BOOKING_CLOSED && <ul className="mt-7 flex flex-wrap gap-2 border-t border-border pt-6 text-sm text-muted-foreground">
               {TICKET_CHIPS.map((chip) => (
                 <li
                   key={chip}
@@ -341,7 +344,7 @@ export default function App() {
                   {chip}
                 </li>
               ))}
-            </ul>
+            </ul>}
           </div>
         </div>
       </section>

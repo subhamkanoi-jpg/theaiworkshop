@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { BOOKING_LINK_LABEL } from "@/config";
 import { Logo } from "@/components/Logo";
 import { ScrollButtons } from "@/components/ScrollToTop";
 import {
@@ -33,7 +34,7 @@ function LegalLayout({
             <Logo iconClassName="h-9 w-auto" textClassName="text-xl" />
           </a>
           <a href="/book" className="text-sm font-medium text-[#c8553d] min-h-11 inline-flex items-center">
-            Reserve a seat
+            {BOOKING_LINK_LABEL}
           </a>
         </div>
       </header>

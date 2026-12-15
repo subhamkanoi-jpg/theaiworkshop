@@ -42,6 +42,9 @@ _FALLBACK = {
     "price": 699,
     "marketValue": 4999,
     "totalSeats": 50,
+    "dateIso": "2026-10-25",
+    "startDate": "2026-10-25T12:00:00+05:30",
+    "bookingClosed": True,
     "dateLabel": "Sunday, 25 October 2026",
     "timeLabel": "12:00 PM – 4:00 PM",
     "durationLabel": "4 hours",
@@ -72,7 +75,10 @@ def load_workshop() -> dict:
     data = dict(_FALLBACK)
     for path in candidates:
         if path.is_file():
-            data.update(json.loads(path.read_text(encoding="utf-8")))
+            config = json.loads(path.read_text(encoding="utf-8"))
+            data.update(config)
+            data["startDate"] = config.get("startDate")
+            data["bookingClosed"] = config.get("bookingClosed", False)
             break
     return data
 
@@ -154,6 +160,17 @@ def find_existing_seat(orders: list, email: str) -> dict | None:
         if (notes.get("email") or "").lower() == email_l:
             return order
     return None
+
+
+def require_booking_open() -> None:
+    """Only new orders and holds close; payment verification stays available."""
+    try:
+        cutoff = datetime.fromisoformat(W.get("startDate") or "")
+        open_now = cutoff.utcoffset() is not None and datetime.now(timezone.utc) < cutoff
+    except (TypeError, ValueError):
+        open_now = False
+    if W.get("bookingClosed") is not False or not open_now:
+        raise HTTPException(status_code=409, detail="Bookings for this workshop are closed.")
 
 
 def require_capacity(client, email: str) -> None:
@@ -479,6 +496,7 @@ def become_host(req: HostRequest):
 
 @app.post("/api/create-order")
 def create_order(req: PersonRequest):
+    require_booking_open()
     name, email, phone = clean_person(req.name, req.email, req.phone)
     client, key_id = get_client()
     require_capacity(client, email)
@@ -515,6 +533,7 @@ def create_order(req: PersonRequest):
 @app.post("/api/reserve")
 def reserve_venue(req: PersonRequest):
     """Pay-at-venue hold. Occupies a seat until cancelled in Razorpay."""
+    require_booking_open()
     name, email, phone = clean_person(req.name, req.email, req.phone)
     client, _key_id = get_client()
     require_capacity(client, email)

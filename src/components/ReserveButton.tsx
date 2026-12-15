@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { BOOKING_CLOSED, BOOKING_LINK_LABEL } from "@/config";
 import { cn } from "@/lib/utils";
 
 export function ReserveButton({
@@ -21,7 +22,7 @@ export function ReserveButton({
         className,
       )}
     >
-      {label} <ArrowRight className="h-4 w-4" />
+      {BOOKING_CLOSED ? BOOKING_LINK_LABEL : label} <ArrowRight className="h-4 w-4" />
     </a>
   );
 }

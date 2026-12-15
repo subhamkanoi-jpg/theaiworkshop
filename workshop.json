@@ -17,6 +17,7 @@
   "doorLabel": "11:30 AM",
   "location": "Salt Lake, Kolkata",
   "dateIso": "2026-10-25",
+  "bookingClosed": true,
   "startDate": "2026-10-25T12:00:00+05:30",
   "endDate": "2026-10-25T16:00:00+05:30",
   "whatsappWorkshop": "https://chat.whatsapp.com/DNIePdAGNfL2cs1LDIs0DG",

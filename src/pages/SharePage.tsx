@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SiteShell } from "@/components/SiteChrome";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import {
+  BOOKING_CLOSED,
   WORKSHOP_DATE_LABEL,
   WORKSHOP_TIME_LABEL,
   WORKSHOP_TITLE,
@@ -12,7 +13,9 @@ import {
 } from "@/config";
 import { Copy, Share2 } from "lucide-react";
 
-const SHARE_TEXT = `${SHARE.hook}
+const SHARE_TEXT = BOOKING_CLOSED
+  ? `Past session: ${WORKSHOP_TITLE}, ${WORKSHOP_DATE_LABEL}, Salt Lake, Kolkata.\n\nhttps://theaiworkshop.in/workshop`
+  : `${SHARE.hook}
 
 Join The AI Workshop in Salt Lake, Kolkata: ${WORKSHOP_TITLE}.
 
@@ -30,10 +33,10 @@ export default function SharePage() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(SHARE_TEXT);
-      setStatus("Invitation copied.");
+      setStatus(BOOKING_CLOSED ? "Details copied." : "Invitation copied.");
     } catch {
       setStatus(
-        "Copy unavailable. Select and copy the invitation below, or use Share on WhatsApp.",
+        "Copy unavailable. Select and copy the text below, or use Share on WhatsApp.",
       );
     }
   }
@@ -42,15 +45,13 @@ export default function SharePage() {
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-2xl px-4 sm:px-6">
           <p className="text-sm font-semibold text-primary">
-            Bring someone who would use this
+            {BOOKING_CLOSED ? "Past workshop" : "Bring someone who would use this"}
           </p>
           <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight">
-            A useful Sunday,
-            <br />
-            better with a friend.
+            {BOOKING_CLOSED ? "Share the workshop outline" : <>A useful Sunday,<br />better with a friend.</>}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            {SHARE.pitch}
+            {BOOKING_CLOSED ? "Bookings are closed for the October session. You can still share what it covered." : SHARE.pitch}
           </p>
           <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
             <img
@@ -65,7 +66,7 @@ export default function SharePage() {
               <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                 {WORKSHOP_DATE_LABEL}
                 <br />
-                {WORKSHOP_TIME_LABEL} · Salt Lake · {inr(PRICE)}
+                {WORKSHOP_TIME_LABEL} · Salt Lake{!BOOKING_CLOSED && ` · ${inr(PRICE)}`}
               </p>
             </div>
           </div>
@@ -85,7 +86,7 @@ export default function SharePage() {
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-base font-semibold"
             >
               <Copy className="size-4" />
-              Copy invitation
+              {BOOKING_CLOSED ? "Copy details" : "Copy invitation"}
             </button>
           </div>
           <p role="status" className="mt-3 text-sm text-muted-foreground">
@@ -93,7 +94,7 @@ export default function SharePage() {
           </p>
           <details className="mt-5 border-t border-border pt-5">
             <summary className="cursor-pointer font-semibold">
-              Read the invitation
+              {BOOKING_CLOSED ? "Read the details" : "Read the invitation"}
             </summary>
             <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-muted-foreground">
               {SHARE_TEXT}
@@ -103,7 +104,7 @@ export default function SharePage() {
             href="/book"
             className="mt-7 inline-flex min-h-11 items-center font-semibold text-primary"
           >
-            Reserve your own seat →
+            {BOOKING_CLOSED ? "Ask about the next workshop →" : "Reserve your own seat →"}
           </a>
         </div>
       </section>

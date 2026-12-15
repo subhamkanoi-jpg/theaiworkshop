@@ -1,11 +1,15 @@
 import html
 import os
 
+import pytest
+from datetime import datetime, timedelta, timezone
+
 os.environ.setdefault("RAZORPAY_KEY_ID", "rzp_test_dummy")
 os.environ.setdefault("RAZORPAY_KEY_SECRET", "dummysecretvalue")
 os.environ.setdefault("ADMIN_ACCESS_KEY", "test-admin-key")
 
 from fastapi.testclient import TestClient
+from api import index as booking
 
 from api.index import (
     PREP,
@@ -23,6 +27,41 @@ from api.index import (
 
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def future_workshop(monkeypatch):
+    # Payment behavior tests must not depend on the production event date.
+    monkeypatch.setitem(booking.W, "bookingClosed", False)
+    monkeypatch.setitem(
+        booking.W, "startDate", (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    )
+
+
+@pytest.mark.parametrize("path", ["/api/create-order", "/api/reserve"])
+@pytest.mark.parametrize("reason", ["archived", "expired", "missing", "malformed", "naive"])
+def test_closed_workshop_does_not_contact_razorpay(path, reason, monkeypatch):
+    if reason == "archived":
+        monkeypatch.setitem(booking.W, "bookingClosed", True)
+    else:
+        starts = {
+            "expired": "2026-10-25T12:00:00+05:30",
+            "missing": None,
+            "malformed": "not-a-date",
+            "naive": "2999-01-01T12:00:00",
+        }
+        monkeypatch.setitem(booking.W, "startDate", starts[reason])
+
+    def no_client():
+        pytest.fail("closed workshop contacted Razorpay")
+
+    monkeypatch.setattr(booking, "get_client", no_client)
+    response = client.post(path, json={
+        "name": "Example Tester", "email": "tester@example.com", "phone": "9830715557"
+    })
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Bookings for this workshop are closed."}
+
 
 
 class FakeOrderAPI:
@@ -195,6 +234,7 @@ def test_reserve_blocks_duplicate_email(monkeypatch):
 
 
 def test_verify_rejects_bad_signature(monkeypatch):
+    monkeypatch.setitem(booking.W, "bookingClosed", True)
     fake = FakeClient()
     monkeypatch.setattr("api.index.get_client", lambda: (fake, "rzp_test_dummy"))
     res = client.post(
@@ -209,6 +249,7 @@ def test_verify_rejects_bad_signature(monkeypatch):
 
 
 def test_verify_confirms_valid_payment(monkeypatch):
+    monkeypatch.setitem(booking.W, "bookingClosed", True)
     store = [
         {
             "id": "order_1",
@@ -235,12 +276,14 @@ def test_verify_confirms_valid_payment(monkeypatch):
 
 
 def test_webhook_requires_secret(monkeypatch):
+    monkeypatch.setitem(booking.W, "bookingClosed", True)
     monkeypatch.delenv("RAZORPAY_WEBHOOK_SECRET", raising=False)
     res = client.post("/api/razorpay-webhook", content=b"{}", headers={"X-Razorpay-Signature": "x"})
     assert res.status_code == 503
 
 
 def test_webhook_accepts_captured_payment(monkeypatch):
+    monkeypatch.setitem(booking.W, "bookingClosed", True)
     store = [
         {
             "id": "order_1",

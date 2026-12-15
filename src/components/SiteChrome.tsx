@@ -13,6 +13,8 @@ import { ScrollButtons } from "@/components/ScrollToTop";
 import { useSiteMotion } from "@/hooks/useSiteMotion";
 import { trackContact } from "@/analytics";
 import {
+  BOOKING_CLOSED,
+  BOOKING_LINK_LABEL,
   WORKSHOP_DATE_LABEL,
   WORKSHOP_DATE_SHORT,
   WORKSHOP_TITLE,
@@ -77,7 +79,7 @@ export function SiteHeader({ current = "home" }: { current?: NavId }) {
               href="/book"
               className="pressable inline-flex items-center rounded-full bg-[#c8553d] text-white text-sm font-bold h-9 px-5"
             >
-              Reserve your seat <ArrowRight className="ml-1.5 h-4 w-4" />
+              {BOOKING_LINK_LABEL} <ArrowRight className="ml-1.5 h-4 w-4" />
             </a>
           </div>
 
@@ -141,7 +143,7 @@ export function SiteHeader({ current = "home" }: { current?: NavId }) {
               href="/book"
               className="pressable mt-4 flex min-h-12 items-center justify-center rounded-full bg-[#c8553d] text-white font-bold"
             >
-              Reserve your seat <ArrowRight className="ml-2 h-4 w-4" />
+              {BOOKING_LINK_LABEL} <ArrowRight className="ml-2 h-4 w-4" />
             </a>
             <a
               href={`tel:${PHONE_TEL}`}
@@ -312,10 +314,10 @@ export function StickyBookBar({ afterId = "hero" }: { afterId?: string }) {
         className="pressable flex h-12 items-center justify-between gap-3 rounded-full bg-[#c8553d] px-5 text-white shadow-e2"
       >
         <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/85">
-          {WORKSHOP_DATE_SHORT} · {TOTAL_SEATS} seats
+          {BOOKING_CLOSED ? "Bookings closed" : `${WORKSHOP_DATE_SHORT} · ${TOTAL_SEATS} seats`}
         </span>
         <span className="inline-flex items-center gap-1.5 text-sm font-bold">
-          Reserve · {inr(PRICE)} <ArrowRight className="h-4 w-4" />
+          {BOOKING_CLOSED ? "Next workshop" : `Reserve · ${inr(PRICE)}`} <ArrowRight className="h-4 w-4" />
         </span>
       </a>
     </div>

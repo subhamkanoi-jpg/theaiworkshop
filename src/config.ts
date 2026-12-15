@@ -2,6 +2,14 @@
 // keep that file in sync with index.html / book.html structured data.
 import workshop from "../workshop.json";
 
+const bookingCutoff = Date.parse(workshop.startDate);
+export const BOOKING_CLOSED =
+  workshop.bookingClosed ||
+  !/(?:Z|[+-]\d{2}:\d{2})$/i.test(workshop.startDate) ||
+  !Number.isFinite(bookingCutoff) ||
+  Date.now() >= bookingCutoff;
+export const BOOKING_LINK_LABEL = BOOKING_CLOSED ? "Ask about the next workshop" : "Reserve your seat";
+
 export const WORKSHOP_AMOUNT = workshop.amountPaise;
 export const PRICE = workshop.price;
 export const MARKET_VALUE = workshop.marketValue;

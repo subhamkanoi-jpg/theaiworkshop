@@ -9,13 +9,12 @@
     "email": "theaiworkshop.in@gmail.com",
     "telephone": "+919830715557"
   },
-  "next_workshop": {
+  "last_workshop": {
     "title": "Build Your First AI Automation: Leads, Emails and a Bot",
     "date": "2026-10-25",
     "startDate": "2026-10-25T12:00:00+05:30",
     "endDate": "2026-10-25T16:00:00+05:30",
-    "priceINR": 699,
-    "seats": 50,
+    "bookings": "closed",
     "artifact": "One automation running for your own business — lead capture, an AI-written first reply, a three-email follow-up and a FAQ bot — plus the brief, prompts and blueprint to build the next one"
   }
 }

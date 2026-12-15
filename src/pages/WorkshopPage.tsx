@@ -4,6 +4,7 @@ import { usePageSeo } from "@/hooks/usePageSeo";
 import { ReserveButton } from "@/components/ReserveButton";
 import { RunRail } from "@/components/RunRail";
 import {
+  BOOKING_CLOSED,
   WORKSHOP_DATE_LABEL,
   WORKSHOP_DAY_MONTH,
   WORKSHOP_TIME_LABEL,
@@ -39,6 +40,7 @@ export default function WorkshopPage() {
           <h1 className="font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl">
             {WORKSHOP_TITLE}
           </h1>
+          {BOOKING_CLOSED && <p className="mt-3 font-semibold text-primary">Past workshop · Bookings closed</p>}
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
             {HERO.sub}
           </p>
@@ -201,6 +203,9 @@ export default function WorkshopPage() {
 
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          {BOOKING_CLOSED ? (
+            <h2 className="font-serif text-4xl font-semibold">Bookings closed</h2>
+          ) : <>
           <p className="flex flex-wrap items-baseline justify-center gap-3">
             <span className="font-serif text-5xl font-semibold text-primary sm:text-6xl">
               {inr(PRICE)}
@@ -212,6 +217,7 @@ export default function WorkshopPage() {
           <p className="mt-3 text-base text-muted-foreground">
             {TOTAL_SEATS} seats · Tables of eight
           </p>
+          </>}
           <div className="mt-7 flex justify-center">
             <ReserveButton
               className="whitespace-nowrap"
@@ -221,7 +227,7 @@ export default function WorkshopPage() {
           <p className="mt-5 text-sm text-muted-foreground">
             Travel or accessibility question?{" "}
             <a className="font-semibold text-primary underline" href={`tel:${PHONE_TEL}`}>
-              Call before booking.
+              {BOOKING_CLOSED ? "Call us." : "Call before booking."}
             </a>
           </p>
         </div>

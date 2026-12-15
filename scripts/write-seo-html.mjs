@@ -19,7 +19,8 @@ const modified = w.seo.updated;
 const eventImage = `${origin}${w.ogImage}`;
 const roomImage = `${origin}/meetup1/group-selfie.jpg`;
 const EVENT_PAGES = ["home", "workshop", "book", "kolkata", "share", "answers"];
-const imageFor = (key) => (EVENT_PAGES.includes(key) ? eventImage : roomImage);
+const closed = w.bookingClosed === true;
+const imageFor = (key) => (!closed && EVENT_PAGES.includes(key) ? eventImage : roomImage);
 const write = (file, value) => writeFileSync(join(root, file), value, "utf8");
 const json = (file, value) =>
   write(file, JSON.stringify(value, null, 2) + "\n");
@@ -45,24 +46,26 @@ if (!w.timeLabel.includes("–"))
     `workshop.json timeLabel must read "start – end" with an en dash, got ${JSON.stringify(w.timeLabel)}`,
   );
 const startTime = w.timeLabel.split("–")[0].trim();
-const facts = `${w.dateLabel}, ${w.timeLabel}. ${w.location}. ${w.totalSeats} seats. ₹${w.price}.`;
+const status = "Bookings closed. The next workshop date has not been announced.";
+const facts = `${w.dateLabel}, ${w.timeLabel}. ${w.location}. ${closed ? status : `${w.totalSeats} seats. ₹${w.price}.`}`;
+const archivedDescription = `Past workshop: ${w.title}, ${dayMonth} ${year}, Salt Lake, Kolkata. ${status}`;
 const history = w.seo.history;
 const descriptions = {
-  home: w.seo.homeDescription,
-  workshop: w.seo.workshopDescription,
-  book: `Reserve ${w.title}. ${facts} ${w.seo.bookTail}`,
+  home: closed ? archivedDescription : w.seo.homeDescription,
+  workshop: closed ? archivedDescription : w.seo.workshopDescription,
+  book: closed ? archivedDescription : `Reserve ${w.title}. ${facts} ${w.seo.bookTail}`,
   path: "Learn AI through one real use-case project at a time. Offline workshops for non-techies in Salt Lake, Kolkata. Each session stands alone.",
   room: "Photos, hosts, and websites from The AI Workshop’s first session in June 2026. An offline learning space for non-techies in Salt Lake, Kolkata.",
   host: "Help non-techies build a practical AI project in person. Host a table with The AI Workshop in Salt Lake, Kolkata.",
   about: `${w.mission} Based in Salt Lake, Kolkata, and hosted by Yogesh, Neeraj, and Subham Kanoi.`,
-  kolkata: `Learn AI in Kolkata, one practical project at a time. Next: ${w.title}, ${dayMonth} ${year}. Salt Lake, offline, ₹${w.price}.`,
+  kolkata: closed ? `Learn AI in Kolkata through practical offline workshops. ${status}` : `Learn AI in Kolkata, one practical project at a time. Next: ${w.title}, ${dayMonth} ${year}. Salt Lake, offline, ₹${w.price}.`,
   answers: w.seo.answersDescription,
-  share: `Invite a friend to ${w.title}. ${facts} ${w.seo.shareTail}`,
+  share: closed ? archivedDescription : `Invite a friend to ${w.title}. ${facts} ${w.seo.shareTail}`,
 };
 const titles = {
-  home: w.seo.homeTitle,
+  home: closed ? "The AI Workshop | Past session: " + dayMonth : w.seo.homeTitle,
   workshop: `${w.title} | ${dayMonth}, Kolkata`,
-  book: `Book Your Seat | ${w.title}, ${dayMonth}`,
+  book: closed ? "Bookings Closed | The AI Workshop" : `Book Your Seat | ${w.title}, ${dayMonth}`,
   path: "How We Learn | One Real AI Project at a Time",
   room: "The Room | Our First AI Workshop, June 2026",
   host: "Host a Table | The AI Workshop, Kolkata",
@@ -78,7 +81,7 @@ const pages = Object.fromEntries(
       path: key === "home" ? "/" : `/${key}`,
       title: titles[key],
       description: descriptions[key],
-      ogTitle: key === "home" ? w.seo.homeOgTitle : titles[key],
+      ogTitle: key === "home" && !closed ? w.seo.homeOgTitle : titles[key],
       ogDescription: descriptions[key],
       ogImage: imageFor(key),
     },
@@ -183,14 +186,14 @@ const event = {
     geo,
     hasMap: w.venue.hasMap,
   },
-  offers: {
+  ...(!closed && { offers: {
     "@type": "Offer",
     url: `${origin}/book`,
     price: String(w.price),
     priceCurrency: "INR",
     availability: "https://schema.org/InStock",
     validFrom: w.offerValidFrom,
-  },
+  } }),
 };
 const faqListHtml = (list) =>
   list.map((faq) => `<h3>${esc(faq.q)}</h3><p>${esc(faq.a)}</p>`).join("\n");
@@ -202,7 +205,7 @@ const localFaqHtml = faqListHtml(w.localFaqs);
 const gettingThereHtml = `<h2>Getting to the workshop</h2><p>${esc(w.venue.name)}, ${esc(w.venue.streetAddress)}, ${esc(w.venue.addressLocality)}, ${esc(w.venue.addressRegion)} ${esc(w.venue.postalCode)}. Doors open at ${esc(w.doorLabel)} for a ${esc(startTime)} start. <a href="${esc(w.venue.hasMap)}">Open in Google Maps</a>.</p>`;
 const outcomesHtml = `<ul>${w.outcomes.map((outcome) => `<li>${esc(outcome)}</li>`).join("")}</ul>`;
 const agendaHtml = `<ol>${w.agenda.map((step) => `<li><strong>${esc(step.time)}: ${esc(step.title)}</strong><p>${esc(step.body)}</p></li>`).join("")}</ol>`;
-const baseHtml = `<h2>${esc(w.title)}</h2><p>${esc(w.description)}</p><p>${esc(facts)}</p><h2>What you build</h2>${outcomesHtml}<h3>What to bring</h3><p>${esc(w.bringLabel)}</p><h2>Earlier workshops</h2><p>${esc(history)}</p><h3>Visit us in Kolkata</h3><p>Salt Lake is also known as <a href="https://en.wikipedia.org/wiki/Bidhannagar">Bidhannagar</a>. The exact workshop venue is shared after reservation. Ask about travel or accessibility before booking.</p><p><a href="tel:${esc(w.phoneTel)}">${esc(w.phoneDisplay)}</a> · <a href="mailto:${esc(w.supportEmail)}">${esc(w.supportEmail)}</a></p>`;
+const baseHtml = `<h2>${esc(w.title)}</h2><p>${esc(w.description)}</p><p>${esc(facts)}</p><h2>What you build</h2>${outcomesHtml}${closed ? "" : `<h3>What to bring</h3><p>${esc(w.bringLabel)}</p>`}<h2>Earlier workshops</h2><p>${esc(history)}</p><h3>Visit us in Kolkata</h3><p>Salt Lake is also known as <a href="https://en.wikipedia.org/wiki/Bidhannagar">Bidhannagar</a>. ${closed ? "Contact us with questions about future sessions." : "The exact workshop venue is shared after reservation. Ask about travel or accessibility before booking."}</p><p><a href="tel:${esc(w.phoneTel)}">${esc(w.phoneDisplay)}</a> · <a href="mailto:${esc(w.supportEmail)}">${esc(w.supportEmail)}</a></p>`;
 
 for (const [key, page] of Object.entries(pages)) {
   const graphs = [
@@ -242,7 +245,7 @@ for (const [key, page] of Object.entries(pages)) {
     null,
     2,
   ).replace(/</g, "\\u003c");
-  const fallback = `<h1>${esc(key === "home" ? w.seo.homeHeading : page.title)}</h1><p>${esc(descriptions[key])}</p>${baseHtml}${["home", "kolkata"].includes(key) ? gettingThereHtml : ""}${key === "workshop" ? `<h2>${esc(w.seo.planHeading)}</h2>${agendaHtml}` : ""}${key === "home" ? `<h2>Venue, travel and refunds</h2>${localFaqHtml}` : ""}${["workshop", "answers"].includes(key) ? `<h2>Questions and answers</h2>${faqListHtml(faqsFor(key))}` : ""}<p><a href="/workshop">Workshop details</a> · <a href="/book">Reserve your seat</a> · <a href="/room">The June workshop</a> · <a href="/about">About</a></p>`;
+  const fallback = `<h1>${esc(key === "home" ? w.seo.homeHeading : page.title)}</h1><p>${esc(descriptions[key])}</p>${baseHtml}${["home", "kolkata"].includes(key) ? gettingThereHtml : ""}${key === "workshop" ? `<h2>${esc(w.seo.planHeading)}</h2>${agendaHtml}` : ""}${key === "home" ? `<h2>Venue, travel and refunds</h2>${localFaqHtml}` : ""}${["workshop", "answers"].includes(key) ? `<h2>Questions and answers</h2>${faqListHtml(faqsFor(key))}` : ""}<p><a href="/workshop">Workshop details</a> · <a href="/book">${closed ? "Ask about the next workshop" : "Reserve your seat"}</a> · <a href="/room">The June workshop</a> · <a href="/about">About</a></p>`;
   write(
     key === "home" ? "index.html" : `${key}.html`,
     `<!DOCTYPE html>
@@ -287,7 +290,7 @@ for (const [key, page] of Object.entries(pages)) {
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=%VITE_META_PIXEL_ID%&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
   <main id="geo-fallback" style="max-width:48rem;margin:auto;padding:2rem;font-family:system-ui;line-height:1.6">${fallback}</main>
   <div id="root"></div>
-${key === "book" ? '<script src="https://checkout.razorpay.com/v1/checkout.js"></script>' : ""}
+${key === "book" && !closed ? '<script src="https://checkout.razorpay.com/v1/checkout.js"></script>' : ""}
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>\n`,
@@ -307,13 +310,12 @@ json("public/ai/summary.json", {
   offline_only: true,
   location: w.location,
   contact: { email: w.supportEmail, telephone: w.phoneTel },
-  next_workshop: {
+  [closed ? "last_workshop" : "next_workshop"]: {
     title: w.title,
     date: w.dateIso,
     startDate: w.startDate,
     endDate: w.endDate,
-    priceINR: w.price,
-    seats: w.totalSeats,
+    ...(closed ? { bookings: "closed" } : { priceINR: w.price, seats: w.totalSeats }),
     artifact: w.artifact,
   },
 });
@@ -326,8 +328,7 @@ json("public/ai/service.json", {
     "One practical use-case project per session",
     ...w.outcomes,
   ],
-  next_workshop: w.title,
-  priceINR: w.price,
+  ...(closed ? { last_workshop: w.title, bookings: "closed" } : { next_workshop: w.title, priceINR: w.price }),
   updated: modified,
 });
 const links = Object.entries(pages)
@@ -338,7 +339,7 @@ const links = Object.entries(pages)
   )
   .join("\n");
 const faqText = w.faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n");
-const brief = `# The AI Workshop\n\n> ${w.mission}\n\nUpdated ${modified}.\n\n## Next workshop\n\n${w.title}\n\n${facts}\n\n${w.description}\n\n## What participants take home\n\n${w.outcomes.map((o) => `- ${o}`).join("\n")}\n\n## Earlier workshops\n\n${history}\n\n## Preparation\n\n${w.bringLabel}\n\n## Pages\n\n${links}\n\n## Optional\n\n- [About in Markdown](${origin}/about.md)\n- [Kolkata in Markdown](${origin}/kolkata.md)\n- [Full public brief](${origin}/llms-full.txt)\n\n## Questions\n\n${faqText}\n`;
+const brief = `# The AI Workshop\n\n> ${w.mission}\n\nUpdated ${modified}.\n\n## ${closed ? "Past workshop" : "Next workshop"}\n\n${w.title}\n\n${facts}\n\n${w.description}\n\n## What participants take home\n\n${w.outcomes.map((o) => `- ${o}`).join("\n")}\n\n## Earlier workshops\n\n${history}\n\n## Preparation\n\n${w.bringLabel}\n\n## Pages\n\n${links}\n\n## Optional\n\n- [About in Markdown](${origin}/about.md)\n- [Kolkata in Markdown](${origin}/kolkata.md)\n- [Full public brief](${origin}/llms-full.txt)\n\n## Questions\n\n${faqText}\n`;
 write("public/llms.txt", brief);
 write(
   "public/llms-full.txt",
@@ -351,7 +352,7 @@ for (const key of ["about", "kolkata", "answers"])
   );
 write(
   "public/.well-known/ai.txt",
-  `The AI Workshop\n${w.mission}\nPublic brief: ${origin}/llms.txt\nCurrent workshop: ${origin}/workshop\nUpdated: ${modified}\n`,
+  `The AI Workshop\n${w.mission}\nPublic brief: ${origin}/llms.txt\n${closed ? "Past workshop" : "Current workshop"}: ${origin}/workshop\nUpdated: ${modified}\n`,
 );
 write(
   "public/feed.xml",

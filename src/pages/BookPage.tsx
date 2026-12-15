@@ -3,6 +3,8 @@ import { Logo } from "@/components/Logo";
 import { Registration } from "@/components/Registration";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import {
+  BOOKING_CLOSED,
+  SUPPORT_EMAIL,
   PRICE,
   WORKSHOP_DATE_LABEL,
   WORKSHOP_TIME_LABEL,
@@ -19,6 +21,7 @@ import { ArrowLeft } from "lucide-react";
 export default function BookPage() {
   usePageSeo("book");
   useEffect(() => {
+    if (BOOKING_CLOSED) return;
     trackViewContent("Workshop Booking Page", "Workshop Registration", PRICE);
   }, []);
   return (
@@ -43,41 +46,60 @@ export default function BookPage() {
               {WORKSHOP_DATE_LABEL} · Offline in Salt Lake
             </p>
             <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
-              Reserve your seat
+              {BOOKING_CLOSED ? "Bookings closed" : "Reserve your seat"}
             </h1>
             <h2 className="mt-4 text-xl font-semibold text-balance">
               {WORKSHOP_TITLE}
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
-              {WORKSHOP_TIME_LABEL} · {TOTAL_SEATS} seats · {inr(PRICE)}
+              {BOOKING_CLOSED
+                ? "This session is no longer accepting bookings. The next date hasn’t been announced."
+                : `${WORKSHOP_TIME_LABEL} · ${TOTAL_SEATS} seats · ${inr(PRICE)}`}
             </p>
           </div>
         </section>
         <section className="py-10 sm:py-14">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <Registration />
-            <div className="mt-8 rounded-2xl border border-border p-5">
-              <h2 className="font-semibold">Bring</h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {BRING_SHORT.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-border px-3 py-1.5 text-sm"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm text-muted-foreground">
-                Venue emailed on booking. Questions?{" "}
+            {BOOKING_CLOSED ? (
+              <div className="mx-auto max-w-lg rounded-2xl border border-border p-6 text-center">
+                <h2 className="font-semibold">Interested in the next workshop?</h2>
+                <p className="mt-2 text-muted-foreground">
+                  Email us to ask about the next date or an existing booking.
+                </p>
                 <a
-                  className="font-semibold text-primary underline"
-                  href={`tel:${PHONE_TEL}`}
+                  className="mt-4 inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground"
+                  href={`mailto:${SUPPORT_EMAIL}`}
                 >
-                  {PHONE_DISPLAY}
+                  Email The AI Workshop
                 </a>
-              </p>
-            </div>
+              </div>
+            ) : (
+              <>
+                <Registration />
+                <div className="mt-8 rounded-2xl border border-border p-5">
+                  <h2 className="font-semibold">Bring</h2>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {BRING_SHORT.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-border px-3 py-1.5 text-sm"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm text-muted-foreground">
+                    Venue emailed on booking. Questions?{" "}
+                    <a
+                      className="font-semibold text-primary underline"
+                      href={`tel:${PHONE_TEL}`}
+                    >
+                      {PHONE_DISPLAY}
+                    </a>
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </section>
       </main>

@@ -3,6 +3,7 @@ import { ReserveButton } from "@/components/ReserveButton";
 import { SiteShell } from "@/components/SiteChrome";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import {
+  BOOKING_CLOSED,
   WORKSHOP_DATE_LABEL,
   WORKSHOP_DAY_MONTH,
   WORKSHOP_TIME_LABEL,
@@ -43,7 +44,7 @@ export default function KolkataPage() {
       <section className="border-b border-border py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="font-serif text-3xl font-semibold">
-            Next: {WORKSHOP_TITLE}
+            {BOOKING_CLOSED ? "Past workshop" : "Next"}: {WORKSHOP_TITLE}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             {HERO.sub}
@@ -51,7 +52,7 @@ export default function KolkataPage() {
           <p className="mt-4 text-base leading-relaxed">
             {WORKSHOP_DATE_LABEL} · {WORKSHOP_TIME_LABEL}
             <br />
-            {inr(PRICE)} · {TOTAL_SEATS} seats · Laptop required
+            {BOOKING_CLOSED ? "Bookings closed" : `${inr(PRICE)} · ${TOTAL_SEATS} seats · Laptop required`}
           </p>
           <a
             className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary"
@@ -70,7 +71,7 @@ export default function KolkataPage() {
             {[
               "Metro Green Line · Salt Lake / City Centre",
               "5 min by cab from Ultadanga",
-              "Exact unit emailed on booking",
+              ...(!BOOKING_CLOSED ? ["Exact unit emailed on booking"] : []),
             ].map((chip) => (
               <li
                 key={chip}

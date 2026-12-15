@@ -11,7 +11,7 @@
     "The follow-up sequence: three emails on day 2, day 5 and day 9 that stop once the lead replies, plus the same pipeline to send a campaign to people who asked to hear from you",
     "The FAQ bot: a Telegram bot that answers customer questions from your own price list, and hands the conversation to you when it is not sure"
   ],
-  "next_workshop": "Build Your First AI Automation: Leads, Emails and a Bot",
-  "priceINR": 699,
+  "last_workshop": "Build Your First AI Automation: Leads, Emails and a Bot",
+  "bookings": "closed",
   "updated": "2026-10-19"
 }

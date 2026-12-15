@@ -7,6 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "workshop.json").read_text(encoding="utf-8"))
 ORIGIN = CFG["origin"]
+CLOSED = CFG.get("bookingClosed", False)
 PAGE_KEYS = ("kolkata", "workshop", "path", "room", "host", "about", "answers", "share")
 
 
@@ -25,14 +26,21 @@ def test_html_matches_workshop_json():
         assert CFG["title"] in text
         assert CFG["startDate"] in text
         assert CFG["endDate"] in text
-        assert str(CFG["price"]) in text
-        assert str(CFG["totalSeats"]) in text
+        if not CLOSED:
+            assert str(CFG["price"]) in text
+            assert str(CFG["totalSeats"]) in text
+        else:
+            assert "Bookings closed" in text
+            assert "Reserve your seat" not in text
         event = next(item for item in graph_of(text) if item["@type"] == "EducationEvent")
         assert event["name"] == CFG["eventName"]
-        assert event["offers"]["price"] == str(CFG["price"])
+        if CLOSED:
+            assert "offers" not in event
+        else:
+            assert event["offers"]["price"] == str(CFG["price"])
         assert event["eventAttendanceMode"].endswith("OfflineEventAttendanceMode")
     book = (ROOT / "book.html").read_text(encoding="utf-8")
-    assert "https://checkout.razorpay.com/v1/checkout.js" in book
+    assert ("https://checkout.razorpay.com/v1/checkout.js" in book) == (not CLOSED)
     assert 'content="noindex, follow"' in book
 
 
@@ -77,8 +85,13 @@ def test_geo_discovery_files():
     for bot in ("OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Googlebot", "Applebot"):
         assert f"User-agent: {bot}" in robots
     summary = json.loads((ROOT / "public/ai/summary.json").read_text(encoding="utf-8"))
-    assert summary["next_workshop"]["title"] == CFG["title"]
-    assert summary["next_workshop"]["priceINR"] == CFG["price"]
+    if CLOSED:
+        assert "next_workshop" not in summary
+        assert summary["last_workshop"]["title"] == CFG["title"]
+        assert summary["last_workshop"]["bookings"] == "closed"
+    else:
+        assert summary["next_workshop"]["title"] == CFG["title"]
+        assert summary["next_workshop"]["priceINR"] == CFG["price"]
     service = json.loads((ROOT / "public/ai/service.json").read_text(encoding="utf-8"))
     assert service["capabilities"]
     assert (ROOT / "public/.well-known/ai.txt").is_file()
@@ -144,13 +157,18 @@ def test_geo_meta_tags_on_every_shell():
 
 def test_home_head_targets_the_local_query():
     text = html("index.html")
-    assert f"<title>{CFG['seo']['homeTitle']}</title>" in text
-    assert CFG["seo"]["homeDescription"] in text
+    if CLOSED:
+        assert "<title>The AI Workshop | Past session:" in text
+        assert "The next workshop date has not been announced." in text
+    else:
+        assert f"<title>{CFG['seo']['homeTitle']}</title>" in text
+        assert CFG["seo"]["homeDescription"] in text
     assert (
         'content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"'
         in text
     )
-    assert f'<meta property="og:image" content="{ORIGIN}{CFG["ogImage"]}" />' in text
+    og_path = "/meetup1/group-selfie.jpg" if CLOSED else CFG["ogImage"]
+    assert f'<meta property="og:image" content="{ORIGIN}{og_path}" />' in text
     assert (ROOT / "public" / CFG["ogImage"].lstrip("/")).is_file()
 
 
@@ -181,8 +199,11 @@ def test_event_carries_the_full_local_entity():
     venue = CFG["venue"]
     assert event["@id"] == f"{ORIGIN}/#event"
     assert event["doorTime"] == CFG["doorTime"]
-    assert event["offers"]["availability"].endswith("InStock")
-    assert event["offers"]["validFrom"] == CFG["offerValidFrom"]
+    if CLOSED:
+        assert "offers" not in event
+    else:
+        assert event["offers"]["availability"].endswith("InStock")
+        assert event["offers"]["validFrom"] == CFG["offerValidFrom"]
     lead = CFG["lead"]
     assert event["performer"] == {
         "@type": "Person",
@@ -265,7 +286,7 @@ def test_each_page_declares_only_the_faqs_it_renders():
 def test_booking_page_keeps_its_payment_path():
     """Trimming copy must never take the checkout with it."""
     book = html("book.html")
-    assert "https://checkout.razorpay.com/v1/checkout.js" in book
+    assert ("https://checkout.razorpay.com/v1/checkout.js" in book) == (not CLOSED)
     registration = (ROOT / "src/components/Registration.tsx").read_text(encoding="utf-8")
     for marker in ("Razorpay", "valueStack", "razorpay_signature"):
         assert marker in registration, f"Booking flow lost {marker}"

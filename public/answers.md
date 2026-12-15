@@ -2,7 +2,7 @@
 
 Practical answers about The AI Workshop: October’s AI automation build, the free tools it runs on, privacy, venue, ticket, and what to bring.
 
-Sunday, 25 October 2026, 12:00 PM – 4:00 PM. Salt Lake, Kolkata. 50 seats. ₹699.
+Sunday, 25 October 2026, 12:00 PM – 4:00 PM. Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.
 
 Our first workshop in June 2026 was about making websites and hosting them; in September 2026 the session was AI video ads. Each workshop stands alone; no earlier session is required.
 
