@@ -1,35 +1,36 @@
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { SiteShell } from "@/components/SiteChrome";
-import { usePageSeo } from "@/hooks/usePageSeo";
 import { BecomeHost } from "@/components/BecomeHost";
-import { CAPTAIN_TASK, WORKSHOP_DAY_MONTH } from "@/config";
+import { PageHero } from "@/components/PageHero";
+import { SiteShell } from "@/components/SiteChrome";
+import { Pic, Scene } from "@/components/pop";
+import { usePageSeo } from "@/hooks/usePageSeo";
 
 export default function HostPage() {
   usePageSeo("host");
-
   return (
-    <SiteShell current="host">
-      <section className="border-b border-border py-10 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Breadcrumbs items={[{ label: "Host" }]} />
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c8553d] mb-3 sm:mb-4">
-            Lead
-          </p>
-          <h1 className="font-serif text-[2.15rem] sm:text-5xl font-semibold tracking-tight text-foreground leading-[1.1]">
-            Captain a table. Then teach.
-          </h1>
-          <p className="mt-5 text-xl text-muted-foreground leading-relaxed">
-            Help eight people {CAPTAIN_TASK} on {WORKSHOP_DAY_MONTH}. Guide at
-            their device; let them build.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-10 sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <BecomeHost />
-        </div>
-      </section>
+    <SiteShell current="host" sticky={false}>
+      <PageHero
+        bg="sc-marigold"
+        crumb="Host"
+        line="Captain a table."
+        tag="Then teach"
+        tone="tag-blue"
+        picture={
+          <Pic
+            src="/pop/blackboard.webp"
+            width={418}
+            height={473}
+            eager
+            className="mx-auto h-56 w-auto sm:h-80"
+          />
+        }
+      >
+        <p className="text-lg font-semibold sm:text-xl">
+          Eight people, one table. You guide. They build.
+        </p>
+      </PageHero>
+      <Scene bg="sc-cream">
+        <BecomeHost />
+      </Scene>
     </SiteShell>
   );
 }

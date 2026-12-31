@@ -8,7 +8,7 @@ audit:
 
 llms:
   base_url: https://theaiworkshop.in
-  title: The AI Workshop
+  title: The Indian AI Workshop
   description: Offline, hands-on AI workshops in Salt Lake, Kolkata.
   max_urls: 50
 

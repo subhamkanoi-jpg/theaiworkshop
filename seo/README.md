@@ -21,7 +21,7 @@ Google Search Console: add `https://theaiworkshop.in/`, submit `sitemap.xml`, re
 
 **Google Business Profile (you, in the browser — cannot be done from git):**
 
-- Name: **The AI Workshop** (must match schema + SerpBear business name)
+- Name: **The Indian AI Workshop** (must match schema + SerpBear business name)
 - Category: Educational consultant / Computer training school
 - Location: Salt Lake, Kolkata, West Bengal
 - Service area: Kolkata
@@ -43,7 +43,7 @@ docker compose -f seo/docker-compose.yml --env-file seo/.env up -d
 Open http://localhost:3030
 
 1. Add domain `https://theaiworkshop.in`
-2. Scraper tab: city **Kolkata**, country **IN**, business name **The AI Workshop**
+2. Scraper tab: city **Kolkata**, country **IN**, business name **The Indian AI Workshop**
 3. Pick a scraper that returns Map Pack (ValueSerp, SerpAPI, SearchAPI, HasData, Serply, SpaceSerp)
 4. Seed:
 
@@ -82,7 +82,7 @@ That score is citeability, not a promise ChatGPT will mention us. After deploy: 
 
 ## Mentions (Elmo)
 
-Not on-page scoring. [Elmo](https://github.com/elmohq/elmo) asks ChatGPT, Perplexity, Gemini and AI Overviews the questions a Kolkata person would type, then records whether they **mention** The AI Workshop and **cite** theaiworkshop.in.
+Not on-page scoring. [Elmo](https://github.com/elmohq/elmo) asks ChatGPT, Perplexity, Gemini and AI Overviews the questions a Kolkata person would type, then records whether they **mention** The Indian AI Workshop and **cite** theaiworkshop.in.
 
 Three layers, do not mix them:
 
@@ -107,6 +107,6 @@ $env:ELMO_API_KEY="<one ADMIN_API_KEYS value>"
 node seo/seed-elmo.mjs
 ```
 
-Watch unbranded prompts first: “Where can I learn AI in Kolkata without a computer science degree?” Branded prompts (“What is The AI Workshop?”) are easier and less useful.
+Watch unbranded prompts first: “Where can I learn AI in Kolkata without a computer science degree?” Branded prompts (“What is The Indian AI Workshop?”) are easier and less useful.
 
 Elmo needs API spend. `RUNS_PER_PROMPT` defaults to 5 samples × every engine. Start with one cheap API (OpenRouter or OpenAI) before adding scrapers for the consumer ChatGPT / Google AI Mode surfaces.

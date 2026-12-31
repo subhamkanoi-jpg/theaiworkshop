@@ -1,90 +1,80 @@
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { SiteShell } from "@/components/SiteChrome";
-import { usePageSeo } from "@/hooks/usePageSeo";
+import { PageHero } from "@/components/PageHero";
+import { PastWorkshops } from "@/components/PastWorkshops";
+import { QuoteBand } from "@/components/QuoteBand";
 import { ReserveButton } from "@/components/ReserveButton";
-import { archive, briefLoop } from "@/content/path";
+import { SiteShell } from "@/components/SiteChrome";
+import { Heading, Pic, Scene } from "@/components/pop";
+import { BOOKING_CLOSED } from "@/config";
+import { briefLoop } from "@/content/path";
+import { usePageSeo } from "@/hooks/usePageSeo";
 
 export default function PathPage() {
   usePageSeo("path");
   return (
     <SiteShell current="path">
-      <section className="border-b border-border py-12 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Breadcrumbs items={[{ label: "How we learn" }]} />
-          <p className="text-sm font-semibold text-primary">
-            The original idea
-          </p>
-          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-balance sm:text-5xl">
-            One real use case.
-            <br />
-            One project at a time.
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            One project you care about. Not a syllabus of tools.
-          </p>
-        </div>
-      </section>
-      <section className="border-b border-border py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <h2 className="font-serif text-3xl font-semibold">
-            How every workshop works
-          </h2>
-          <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-5">
-            {briefLoop.map((step) => (
-              <li key={step.n} className="flex flex-col gap-2 bg-card p-5">
-                <span className="font-serif text-2xl font-semibold text-primary">
-                  {step.n}
-                </span>
-                <span className="text-base font-medium leading-snug">
-                  {step.title}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="border-b border-border bg-muted/30 py-12 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <h2 className="font-serif text-3xl font-semibold">
-            Where we started. What is next.
-          </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {archive.map((event) => (
-              <article
-                key={event.number}
-                className="rounded-2xl border border-border bg-card p-6 text-card-foreground"
-              >
-                <p className="text-sm font-semibold text-primary">
-                  {event.chapter} · {event.date}
-                </p>
-                <h3 className="mt-3 text-xl font-semibold">{event.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  {event.artifact}
-                </p>
-                {event.href && (
-                  <a
-                    href={event.href}
-                    className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary"
-                  >
-                    {event.linkLabel}
-                  </a>
-                )}
-              </article>
-            ))}
+      <PageHero
+        bg="sc-red"
+        crumb="Workshops"
+        line="One project."
+        tag="One Sunday"
+        tone="tag-ink"
+        picture={
+          <div className="relative mx-auto h-64 w-full max-w-md sm:h-80">
+            <Pic
+              src="/pop/laptop.webp"
+              width={551}
+              height={410}
+              eager
+              className="absolute left-0 top-0 h-[62%] w-auto -rotate-6"
+            />
+            <Pic
+              src="/pop/clapper.webp"
+              width={378}
+              height={411}
+              eager
+              className="absolute right-0 top-[4%] h-[56%] w-auto rotate-6"
+            />
+            <Pic
+              src="/pop/robot.webp"
+              width={385}
+              height={473}
+              eager
+              className="absolute bottom-0 left-1/2 h-[66%] w-auto -translate-x-1/2"
+            />
           </div>
-          <p className="mt-6 text-base text-muted-foreground">
-            No fixed calendar. Every session stands alone.
-          </p>
-        </div>
-      </section>
-      <section className="py-14 sm:py-16">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <h2 className="mb-6 font-serif text-3xl font-semibold">
-            Start with the project you need.
-          </h2>
-          <ReserveButton />
-        </div>
-      </section>
+        }
+      >
+        <p className="text-lg font-semibold sm:text-xl">
+          Fifty people, tables of eight, one thing made each time.
+        </p>
+        {!BOOKING_CLOSED && <ReserveButton className="mt-6" />}
+      </PageHero>
+
+      <Scene bg="sc-stripes">
+        <Heading light line="Three" tag="so far" tone="tag-ink" />
+        <PastWorkshops className="mt-10" />
+      </Scene>
+
+      <Scene bg="sc-paper">
+        <Heading line="How a Sunday" tag="works" tone="tag-blue" />
+        <ol data-reveal-children className="mt-10 grid gap-3 sm:grid-cols-5">
+          {briefLoop.map((step, i) => (
+            <li
+              key={step.title}
+              className="slab flex items-center gap-4 px-4 py-3 sm:flex-col sm:items-start sm:py-5"
+            >
+              <span className="font-display font-extrabold text-4xl leading-none text-[#cf2230]">
+                {i + 1}
+              </span>
+              <span className="text-lg font-semibold leading-tight">
+                {step.title}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </Scene>
+
+      <QuoteBand />
     </SiteShell>
   );
 }

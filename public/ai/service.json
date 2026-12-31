@@ -1,10 +1,14 @@
 {
-  "name": "The AI Workshop",
-  "description": "An offline space for non-techies to put AI to work, one real use-case project at a time.",
+  "name": "The Indian AI Workshop",
+  "description": "We take the fuss out of AI: half-day sessions for company teams at their office in Kolkata, and hands-on Sunday workshops in Salt Lake.",
   "url": "https://theaiworkshop.in",
   "capabilities": [
-    "Offline, hands-on AI workshops for non-techies",
-    "One practical use-case project per session",
+    "Half-day AI session for one company team, at their office in Kolkata",
+    "After the company session: A prompt sheet for your team",
+    "After the company session: The slides or a recording",
+    "After the company session: Do’s and don’ts on data",
+    "After the company session: Follow-up support",
+    "Sunday AI workshops for people with no coding background, Salt Lake, Kolkata",
     "The business brief: one page that teaches every automation your offer, your prices, your tone, and the things it must never say",
     "Lead capture: a live form that drops every enquiry into one Google Sheet, with nothing copied by hand",
     "The AI first reply: a personal email in your voice, written from your brief and sent within the hour, during your working hours",
@@ -13,5 +17,5 @@
   ],
   "last_workshop": "Build Your First AI Automation: Leads, Emails and a Bot",
   "bookings": "closed",
-  "updated": "2026-10-19"
+  "updated": "2026-12-31"
 }

@@ -1,5 +1,5 @@
-The AI Workshop
-An offline space for non-techies to put AI to work, one real use-case project at a time.
+The Indian AI Workshop
+We take the fuss out of AI: half-day sessions for company teams at their office in Kolkata, and hands-on Sunday workshops in Salt Lake.
 Public brief: https://theaiworkshop.in/llms.txt
 Past workshop: https://theaiworkshop.in/workshop
-Updated: 2026-10-19
+Updated: 2026-12-31

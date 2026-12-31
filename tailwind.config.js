@@ -8,16 +8,14 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Warm, rounded humanist sans for the brand wordmark.
-        sans: ["Inter", "system-ui", "sans-serif"],
-        brand: ["Inter", "system-ui", "sans-serif"],
-        // Editorial display serif — the site's "premium" voice.
-        serif: ["Fraunces", "Georgia", "serif"],
-        // Handwritten scrapbook accents.
-        hand: ["Fraunces", "Georgia", "serif"],
+        // Poppins (Indian Type Foundry) for reading, Baloo 2 (Ek Type) for
+        // shouting, a pixel face for game readouts. See src/index.css.
+        sans: ["Poppins", "system-ui", "sans-serif"],
+        display: ["Baloo 2", "Poppins", "system-ui", "sans-serif"],
+        pixel: ["Pixelify Sans", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        // Coherent warm-brown elevation scale (see --elev-* in index.css).
+        // Hard offset shadows, never blurred (see --elev-* in index.css).
         e1: "var(--elev-1)",
         e2: "var(--elev-2)",
         e3: "var(--elev-3)",

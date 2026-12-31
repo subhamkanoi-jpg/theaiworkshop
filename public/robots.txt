@@ -1,4 +1,4 @@
-# The AI Workshop. Kolkata
+# The Indian AI Workshop, Kolkata
 # Explicit Allow for AI citation crawlers (GEO Optimizer / llmstxt.org).
 # Citation bots must be named, not only covered by the wildcard.
 

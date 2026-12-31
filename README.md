@@ -1,6 +1,6 @@
-# The AI Workshop
+# The Indian AI Workshop
 
-Marketing and booking site for The AI Workshop — offline AI sessions in Salt Lake, Kolkata.
+Marketing and booking site for The Indian AI Workshop — offline AI sessions in Salt Lake, Kolkata.
 
 Frontend: React + Vite + Tailwind + shadcn/ui  
 Backend: FastAPI + Razorpay (one app in `api/index.py`, used locally and on Vercel)

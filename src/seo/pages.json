@@ -1,11 +1,11 @@
 {
   "home": {
     "path": "/",
-    "title": "The AI Workshop | Past session: 25 October",
-    "description": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
-    "ogTitle": "The AI Workshop | Past session: 25 October",
-    "ogDescription": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "title": "Corporate AI Training in Kolkata | The Indian AI Workshop",
+    "description": "A half-day AI session for your team, at your office in Kolkata. Live demos on real work for sales, HR, finance and support. No laptops needed. Get a quote.",
+    "ogTitle": "AI for your team, minus the fuss",
+    "ogDescription": "A half-day AI session for your team, at your office in Kolkata. Live demos on real work for sales, HR, finance and support. No laptops needed. Get a quote.",
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "workshop": {
     "path": "/workshop",
@@ -13,70 +13,70 @@
     "description": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
     "ogTitle": "Build Your First AI Automation: Leads, Emails and a Bot | 25 October, Kolkata",
     "ogDescription": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "book": {
     "path": "/book",
-    "title": "Bookings Closed | The AI Workshop",
+    "title": "Bookings Closed | The Indian AI Workshop",
     "description": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
-    "ogTitle": "Bookings Closed | The AI Workshop",
+    "ogTitle": "Bookings Closed | The Indian AI Workshop",
     "ogDescription": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "path": {
     "path": "/path",
-    "title": "How We Learn | One Real AI Project at a Time",
-    "description": "Learn AI through one real use-case project at a time. Offline workshops for non-techies in Salt Lake, Kolkata. Each session stands alone.",
-    "ogTitle": "How We Learn | One Real AI Project at a Time",
-    "ogDescription": "Learn AI through one real use-case project at a time. Offline workshops for non-techies in Salt Lake, Kolkata. Each session stands alone.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "title": "Sunday AI Workshops in Kolkata | The Indian AI Workshop",
+    "description": "Three Sunday workshops in Salt Lake, Kolkata so far: websites, AI video ads and AI automation. One project each time, no coding.",
+    "ogTitle": "Sunday AI Workshops in Kolkata | The Indian AI Workshop",
+    "ogDescription": "Three Sunday workshops in Salt Lake, Kolkata so far: websites, AI video ads and AI automation. One project each time, no coding.",
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "room": {
     "path": "/room",
     "title": "The Room | Our First AI Workshop, June 2026",
-    "description": "Photos, hosts, and websites from The AI Workshop’s first session in June 2026. An offline learning space for non-techies in Salt Lake, Kolkata.",
+    "description": "Photos from our first workshop in Salt Lake, Kolkata, June 2026: the room, the hosts, and the websites people made that day.",
     "ogTitle": "The Room | Our First AI Workshop, June 2026",
-    "ogDescription": "Photos, hosts, and websites from The AI Workshop’s first session in June 2026. An offline learning space for non-techies in Salt Lake, Kolkata.",
+    "ogDescription": "Photos from our first workshop in Salt Lake, Kolkata, June 2026: the room, the hosts, and the websites people made that day.",
     "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
   },
   "host": {
     "path": "/host",
-    "title": "Host a Table | The AI Workshop, Kolkata",
-    "description": "Help non-techies build a practical AI project in person. Host a table with The AI Workshop in Salt Lake, Kolkata.",
-    "ogTitle": "Host a Table | The AI Workshop, Kolkata",
-    "ogDescription": "Help non-techies build a practical AI project in person. Host a table with The AI Workshop in Salt Lake, Kolkata.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "title": "Host a Table | The Indian AI Workshop",
+    "description": "Captain a table at The Indian AI Workshop in Salt Lake, Kolkata. Eight people, one table: you guide, they build.",
+    "ogTitle": "Host a Table | The Indian AI Workshop",
+    "ogDescription": "Captain a table at The Indian AI Workshop in Salt Lake, Kolkata. Eight people, one table: you guide, they build.",
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "about": {
     "path": "/about",
-    "title": "About The AI Workshop | Offline AI for Non-Techies",
-    "description": "An offline space for non-techies to put AI to work, one real use-case project at a time. Based in Salt Lake, Kolkata, and hosted by Yogesh, Neeraj, and Subham Kanoi.",
-    "ogTitle": "About The AI Workshop | Offline AI for Non-Techies",
-    "ogDescription": "An offline space for non-techies to put AI to work, one real use-case project at a time. Based in Salt Lake, Kolkata, and hosted by Yogesh, Neeraj, and Subham Kanoi.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "title": "About Us | The Indian AI Workshop",
+    "description": "Yogesh, Neeraj and Subham Kanoi run The Indian AI Workshop in Kolkata. AI sessions for company teams, Sunday workshops, and @theindianaiworkshop on Instagram and YouTube.",
+    "ogTitle": "About Us | The Indian AI Workshop",
+    "ogDescription": "Yogesh, Neeraj and Subham Kanoi run The Indian AI Workshop in Kolkata. AI sessions for company teams, Sunday workshops, and @theindianaiworkshop on Instagram and YouTube.",
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "kolkata": {
     "path": "/kolkata",
-    "title": "Learn AI in Kolkata | Offline Workshop in Salt Lake",
-    "description": "Learn AI in Kolkata through practical offline workshops. Bookings closed. The next workshop date has not been announced.",
-    "ogTitle": "Learn AI in Kolkata | Offline Workshop in Salt Lake",
-    "ogDescription": "Learn AI in Kolkata through practical offline workshops. Bookings closed. The next workshop date has not been announced.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "title": "Learn AI in Kolkata | The Indian AI Workshop",
+    "description": "Looking for an AI course in Kolkata? Learn in person, in plain words, with no coding: a half-day session at your office, or a Sunday workshop in Salt Lake.",
+    "ogTitle": "Learn AI in Kolkata | The Indian AI Workshop",
+    "ogDescription": "Looking for an AI course in Kolkata? Learn in person, in plain words, with no coding: a half-day session at your office, or a Sunday workshop in Salt Lake.",
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "answers": {
     "path": "/answers",
-    "title": "Questions and Answers | The AI Workshop",
-    "description": "Practical answers about The AI Workshop: October’s AI automation build, the free tools it runs on, privacy, venue, ticket, and what to bring.",
-    "ogTitle": "Questions and Answers | The AI Workshop",
-    "ogDescription": "Practical answers about The AI Workshop: October’s AI automation build, the free tools it runs on, privacy, venue, ticket, and what to bring.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "title": "Questions and Answers | The Indian AI Workshop",
+    "description": "Straight answers about our half-day AI sessions for company teams in Kolkata, and about the Sunday workshops in Salt Lake.",
+    "ogTitle": "Questions and Answers | The Indian AI Workshop",
+    "ogDescription": "Straight answers about our half-day AI sessions for company teams in Kolkata, and about the Sunday workshops in Salt Lake.",
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   },
   "share": {
     "path": "/share",
-    "title": "Share Build Your First AI Automation: Leads, Emails and a Bot | The AI Workshop",
-    "description": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
-    "ogTitle": "Share Build Your First AI Automation: Leads, Emails and a Bot | The AI Workshop",
-    "ogDescription": "Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.",
-    "ogImage": "https://theaiworkshop.in/meetup1/group-selfie.jpg"
+    "title": "Share | The Indian AI Workshop",
+    "description": "Know a team stuck on AI? Send them The Indian AI Workshop: a half-day AI session at their office in Kolkata.",
+    "ogTitle": "Share | The Indian AI Workshop",
+    "ogDescription": "Know a team stuck on AI? Send them The Indian AI Workshop: a half-day AI session at their office in Kolkata.",
+    "ogImage": "https://theaiworkshop.in/assets/og-the-indian-ai-workshop.jpg"
   }
 }

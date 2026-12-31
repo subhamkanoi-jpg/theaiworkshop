@@ -1,30 +1,45 @@
+/**
+ * Renders the share image and the app icons from their sources:
+ *   scripts/share-card.html -> public/assets/og-the-indian-ai-workshop.jpg
+ *   public/favicon.svg      -> public/logo-icon.png, public/apple-touch-icon.png
+ *
+ * To run:  npm i --no-save playwright && node scripts/render-brand.mjs
+ */
 import { chromium } from "playwright";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const browser = await chromium.launch({ args: ["--no-sandbox"] });
-const page = await browser.newPage({ deviceScaleFactor: 2 });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+});
 
-await page.setViewportSize({ width: 1200, height: 630 });
-await page.goto("file://" + join(root, "scripts/share-card.html"), { waitUntil: "networkidle" });
-await page.waitForTimeout(400);
-await page.screenshot({ path: join(root, "public/og-share.jpg"), type: "jpeg", quality: 88 });
+const card = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+await card.goto(pathToFileURL(join(root, "scripts/share-card.html")).href, {
+  waitUntil: "networkidle",
+});
+await card.evaluate(() => document.fonts.ready);
+// JPEG under 300 KB: WhatsApp drops the preview when the image is heavy.
+await card.screenshot({
+  path: join(root, "public/assets/og-the-indian-ai-workshop.jpg"),
+  type: "jpeg",
+  quality: 84,
+});
 
-const svg = readFileSync(join(root, "public/favicon.svg"), "utf8").replace(
-  "<svg ",
-  '<svg width="512" height="512" '
-);
-await page.setViewportSize({ width: 512, height: 512 });
-await page.setContent(
-  `<!DOCTYPE html><html><body style="margin:0;background:#f4eee4">${svg}</body></html>`
-);
-const png = await page.screenshot({ type: "png", omitBackground: false });
-writeFileSync(join(root, "public/logo-icon.png"), png);
-await page.setViewportSize({ width: 180, height: 180 });
-const apple = await page.screenshot({ type: "png" });
-writeFileSync(join(root, "public/apple-touch-icon.png"), apple);
+const svg = readFileSync(join(root, "public/favicon.svg"), "utf8");
+const icons = [
+  { size: 512, file: "public/logo-icon.png", background: "transparent" },
+  // iOS rounds the corners itself and paints transparency black.
+  { size: 180, file: "public/apple-touch-icon.png", background: "#7c1325" },
+];
+for (const { size, file, background } of icons) {
+  const page = await browser.newPage({ viewport: { width: size, height: size } });
+  await page.setContent(
+    `<style>body{margin:0;background:${background}}svg{display:block;width:100vw;height:100vh}</style>${svg}`,
+  );
+  await page.screenshot({ path: join(root, file), omitBackground: true });
+}
 
 await browser.close();
-console.log("wrote og-share.jpg, logo-icon.png, apple-touch-icon.png");
+console.log("Rendered the share image, logo-icon.png and apple-touch-icon.png");
