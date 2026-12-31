@@ -13,14 +13,23 @@ const pack = JSON.parse(readFileSync(join(root, "src/seo/elmo.json"), "utf8"));
 // these between www and non-www is what splits the ranking signal, so the
 // value lives in workshop.json and nothing here hardcodes a host.
 const origin = w.origin;
+const brand = w.brand.name;
+const corp = w.corporate;
 const modified = w.seo.updated;
-// The event card is the share image wherever the page is about the current
-// workshop; pages about the room or the archive keep the photograph of the room.
+// Three share images: the brand card, the current workshop's card while its
+// bookings are open, and the photograph of the room for the page about it.
+const brandImage = `${origin}/assets/og-the-indian-ai-workshop.jpg`;
 const eventImage = `${origin}${w.ogImage}`;
 const roomImage = `${origin}/meetup1/group-selfie.jpg`;
-const EVENT_PAGES = ["home", "workshop", "book", "kolkata", "share", "answers"];
+const EVENT_PAGES = ["workshop", "book", "share"];
 const closed = w.bookingClosed === true;
-const imageFor = (key) => (!closed && EVENT_PAGES.includes(key) ? eventImage : roomImage);
+const imageFor = (key) =>
+  key === "room" ? roomImage : !closed && EVENT_PAGES.includes(key) ? eventImage : brandImage;
+const imageAlt = {
+  [brandImage]: `${brand}: a yellow Kolkata taxi and four cartoon office workers`,
+  [eventImage]: "",
+  [roomImage]: "People at our first workshop, June 2026",
+};
 const write = (file, value) => writeFileSync(join(root, file), value, "utf8");
 const json = (file, value) =>
   write(file, JSON.stringify(value, null, 2) + "\n");
@@ -50,29 +59,30 @@ const status = "Bookings closed. The next workshop date has not been announced."
 const facts = `${w.dateLabel}, ${w.timeLabel}. ${w.location}. ${closed ? status : `${w.totalSeats} seats. ₹${w.price}.`}`;
 const archivedDescription = `Past workshop: ${w.title}, ${dayMonth} ${year}, Salt Lake, Kolkata. ${status}`;
 const history = w.seo.history;
+const corporateLine = `${corp.sub} ${corp.steps.join(". ")}.`;
 const descriptions = {
-  home: closed ? archivedDescription : w.seo.homeDescription,
+  home: w.seo.homeDescription,
   workshop: closed ? archivedDescription : w.seo.workshopDescription,
   book: closed ? archivedDescription : `Reserve ${w.title}. ${facts} ${w.seo.bookTail}`,
-  path: "Learn AI through one real use-case project at a time. Offline workshops for non-techies in Salt Lake, Kolkata. Each session stands alone.",
-  room: "Photos, hosts, and websites from The AI Workshop’s first session in June 2026. An offline learning space for non-techies in Salt Lake, Kolkata.",
-  host: "Help non-techies build a practical AI project in person. Host a table with The AI Workshop in Salt Lake, Kolkata.",
-  about: `${w.mission} Based in Salt Lake, Kolkata, and hosted by Yogesh, Neeraj, and Subham Kanoi.`,
-  kolkata: closed ? `Learn AI in Kolkata through practical offline workshops. ${status}` : `Learn AI in Kolkata, one practical project at a time. Next: ${w.title}, ${dayMonth} ${year}. Salt Lake, offline, ₹${w.price}.`,
+  path: "Three Sunday workshops in Salt Lake, Kolkata so far: websites, AI video ads and AI automation. One project each time, no coding.",
+  room: "Photos from our first workshop in Salt Lake, Kolkata, June 2026: the room, the hosts, and the websites people made that day.",
+  host: `Captain a table at ${brand} in Salt Lake, Kolkata. Eight people, one table: you guide, they build.`,
+  about: `Yogesh, Neeraj and Subham Kanoi run ${brand} in Kolkata. AI sessions for company teams, Sunday workshops, and @${w.brand.handle} on Instagram and YouTube.`,
+  kolkata: `Looking for an AI course in Kolkata? Learn in person, in plain words, with no coding: a half-day session at your office, or a Sunday workshop in Salt Lake.`,
   answers: w.seo.answersDescription,
-  share: closed ? archivedDescription : `Invite a friend to ${w.title}. ${facts} ${w.seo.shareTail}`,
+  share: closed ? `Know a team stuck on AI? Send them ${brand}: a half-day AI session at their office in Kolkata.` : `Invite a friend to ${w.title}. ${facts} ${w.seo.shareTail}`,
 };
 const titles = {
-  home: closed ? "The AI Workshop | Past session: " + dayMonth : w.seo.homeTitle,
+  home: w.seo.homeTitle,
   workshop: `${w.title} | ${dayMonth}, Kolkata`,
-  book: closed ? "Bookings Closed | The AI Workshop" : `Book Your Seat | ${w.title}, ${dayMonth}`,
-  path: "How We Learn | One Real AI Project at a Time",
+  book: closed ? `Bookings Closed | ${brand}` : `Book Your Seat | ${w.title}, ${dayMonth}`,
+  path: `Sunday AI Workshops in Kolkata | ${brand}`,
   room: "The Room | Our First AI Workshop, June 2026",
-  host: "Host a Table | The AI Workshop, Kolkata",
-  about: "About The AI Workshop | Offline AI for Non-Techies",
-  kolkata: "Learn AI in Kolkata | Offline Workshop in Salt Lake",
-  answers: "Questions and Answers | The AI Workshop",
-  share: `Share ${w.title} | The AI Workshop`,
+  host: `Host a Table | ${brand}`,
+  about: `About Us | ${brand}`,
+  kolkata: `Learn AI in Kolkata | ${brand}`,
+  answers: `Questions and Answers | ${brand}`,
+  share: `Share | ${brand}`,
 };
 const pages = Object.fromEntries(
   Object.keys(titles).map((key) => [
@@ -81,45 +91,49 @@ const pages = Object.fromEntries(
       path: key === "home" ? "/" : `/${key}`,
       title: titles[key],
       description: descriptions[key],
-      ogTitle: key === "home" && !closed ? w.seo.homeOgTitle : titles[key],
+      ogTitle: key === "home" ? w.seo.homeOgTitle : titles[key],
       ogDescription: descriptions[key],
       ogImage: imageFor(key),
     },
   ]),
 );
 json("src/seo/pages.json", pages);
+pack.brand.name = brand;
+pack.brand.aliases = [...new Set([brand, w.brand.handle, w.brand.formerName, ...pack.brand.aliases])];
 pack.personas = w.seo.personas;
-pack.prompts = w.faqs.map((faq, index) => ({
-  id: `workshop-question-${index + 1}`,
-  value: faq.q,
-  tags: ["workshop", "beginner"],
-  cite: "/workshop",
-  answer: `The AI Workshop: ${faq.a}`,
-}));
+const promptsFrom = (faqs, tag, cite) =>
+  faqs.map((faq, index) => ({
+    id: `${tag}-question-${index + 1}`,
+    value: faq.q,
+    tags: [tag, "beginner"],
+    cite,
+    answer: faq.a,
+  }));
+// /answers shows the two groups under their own headings, by tag.
+pack.prompts = [
+  ...promptsFrom(corp.faqs, "company", "/"),
+  ...promptsFrom(w.faqs, "workshop", "/workshop"),
+];
 json("src/seo/elmo.json", pack);
 const question = (faq) => ({
   "@type": "Question",
   name: faq.q,
   acceptedAnswer: { "@type": "Answer", text: faq.a },
 });
-// One FAQPage per page, never two, and it may only carry the questions that
-// page actually renders. The home page answers the local logistics questions
-// and sends the rest to /workshop and /answers, so that is exactly what its
-// node declares.
-// Each page declares exactly the questions it renders: home answers the venue
-// and travel set, /workshop the five that decide a booking, /answers all of
-// them.
+// One FAQPage per page, never two, and it declares exactly the questions that
+// page renders: home the company questions, /workshop the five that decide a
+// booking, /answers all of them, /kolkata the travel set while bookings are open.
 const PRIMARY_FAQ_COUNT = 5;
-const faqsFor = (key) =>
-  key === "home"
-    ? w.localFaqs
-    : key === "workshop"
-      ? w.faqs.slice(0, PRIMARY_FAQ_COUNT)
-      : w.faqs;
+const faqsByPage = {
+  home: corp.faqs,
+  workshop: w.faqs.slice(0, PRIMARY_FAQ_COUNT),
+  answers: [...corp.faqs, ...w.faqs],
+  ...(!closed && { kolkata: w.localFaqs }),
+};
 const faqSchemaFor = (key) => ({
   "@type": "FAQPage",
   "@id": `${origin}${key === "home" ? "/" : `/${key}`}#faq`,
-  mainEntity: faqsFor(key).map(question),
+  mainEntity: faqsByPage[key].map(question),
 });
 // One address for every entity on the site. A local pack is built on NAP
 // agreement, so Organization, LocalBusiness and the Event's Place all read
@@ -140,14 +154,36 @@ const geo = {
 const organization = {
   "@type": "EducationalOrganization",
   "@id": `${origin}/#organization`,
-  name: "The AI Workshop",
-  alternateName: ["AI Workshop Kolkata", "AI Workshop Salt Lake"],
+  name: brand,
+  alternateName: [w.brand.formerName, w.brand.handle, "AI Workshop Kolkata"],
   url: origin,
   description: w.mission,
   telephone: w.phoneTel,
   email: w.supportEmail,
   address,
   logo: `${origin}/logo-icon.png`,
+  image: brandImage,
+  sameAs: [w.brand.instagram, w.brand.youtube],
+};
+const kolkata = {
+  "@type": "City",
+  name: "Kolkata",
+  containedInPlace: { "@type": "State", name: "West Bengal" },
+};
+// No price: the page asks companies to request a quote, so the schema does too.
+const service = {
+  "@type": "Service",
+  "@id": `${origin}/#corporate`,
+  name: "Half-day AI session for company teams",
+  serviceType: "Corporate AI training",
+  description: corporateLine,
+  url: `${origin}/#quote`,
+  provider: { "@id": `${origin}/#organization` },
+  areaServed: kolkata,
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType: corp.teams.map((team) => team.name).join(", "),
+  },
 };
 // EducationEvent rather than a bare Event: it is a subtype, so it still
 // satisfies every Event consumer, and it tells Google what kind of event
@@ -169,7 +205,7 @@ const event = {
   isAccessibleForFree: false,
   organizer: {
     "@type": "Organization",
-    name: "The AI Workshop",
+    name: brand,
     url: origin,
     "@id": `${origin}/#organization`,
   },
@@ -198,18 +234,41 @@ const event = {
 const faqListHtml = (list) =>
   list.map((faq) => `<h3>${esc(faq.q)}</h3><p>${esc(faq.a)}</p>`).join("\n");
 const faqHtml = faqListHtml(w.faqs);
-// The home page's FAQ node also carries the local questions, so the crawlable
-// fallback has to carry their text too — structured data may not answer
-// questions the page itself does not.
-const localFaqHtml = faqListHtml(w.localFaqs);
-const gettingThereHtml = `<h2>Getting to the workshop</h2><p>${esc(w.venue.name)}, ${esc(w.venue.streetAddress)}, ${esc(w.venue.addressLocality)}, ${esc(w.venue.addressRegion)} ${esc(w.venue.postalCode)}. Doors open at ${esc(w.doorLabel)} for a ${esc(startTime)} start. <a href="${esc(w.venue.hasMap)}">Open in Google Maps</a>.</p>`;
-const outcomesHtml = `<ul>${w.outcomes.map((outcome) => `<li>${esc(outcome)}</li>`).join("")}</ul>`;
+const list = (items) => `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
+const corporateHtml = `<h2>One team, half a day, at your office</h2><p>${esc(corporateLine)}</p>${list(corp.teams.map((team) => `${team.name}: ${team.covers}`))}<h2>What stays with your team</h2>${list(corp.takeaways)}`;
+const gettingThereHtml = `<h2>Find us</h2><p>${esc(w.venue.name)}, ${esc(w.venue.streetAddress)}, ${esc(w.venue.addressLocality)}, ${esc(w.venue.addressRegion)} ${esc(w.venue.postalCode)}. <a href="${esc(w.venue.hasMap)}">Open the map</a>.</p>`;
 const agendaHtml = `<ol>${w.agenda.map((step) => `<li><strong>${esc(step.time)}: ${esc(step.title)}</strong><p>${esc(step.body)}</p></li>`).join("")}</ol>`;
-const baseHtml = `<h2>${esc(w.title)}</h2><p>${esc(w.description)}</p><p>${esc(facts)}</p><h2>What you build</h2>${outcomesHtml}${closed ? "" : `<h3>What to bring</h3><p>${esc(w.bringLabel)}</p>`}<h2>Earlier workshops</h2><p>${esc(history)}</p><h3>Visit us in Kolkata</h3><p>Salt Lake is also known as <a href="https://en.wikipedia.org/wiki/Bidhannagar">Bidhannagar</a>. ${closed ? "Contact us with questions about future sessions." : "The exact workshop venue is shared after reservation. Ask about travel or accessibility before booking."}</p><p><a href="tel:${esc(w.phoneTel)}">${esc(w.phoneDisplay)}</a> · <a href="mailto:${esc(w.supportEmail)}">${esc(w.supportEmail)}</a></p>`;
+const workshopHtml = `<h2>${esc(w.title)}</h2><p>${esc(w.description)}</p><p>${esc(facts)}</p><h2>What you build</h2>${list(w.outcomes)}${closed ? "" : `<h3>What to bring</h3><p>${esc(w.bringLabel)}</p>`}`;
+const pastHtml = `<h2>Our workshops so far</h2><p>${esc(history)}</p>`;
+const latestHtml = `<h2>${closed ? "Latest" : "Next"} Sunday workshop</h2><p>${esc(w.title)}. ${esc(facts)}</p>`;
+const contactHtml = `<p><a href="tel:${esc(w.phoneTel)}">${esc(w.phoneDisplay)}</a> · <a href="mailto:${esc(w.supportEmail)}">${esc(w.supportEmail)}</a> · <a href="${esc(w.brand.instagram)}">Instagram</a> · <a href="${esc(w.brand.youtube)}">YouTube</a></p>`;
+const linksHtml = `<p><a href="/">For companies</a> · <a href="/path">Sunday workshops</a> · <a href="/workshop">${esc(w.title)}</a> · <a href="/room">The room</a> · <a href="/about">About</a> · <a href="/answers">Answers</a></p>`;
+// Crawlable text for each page: what that page is about, not the whole site.
+const bodyHtml = {
+  home: corporateHtml + pastHtml,
+  workshop: `${workshopHtml}<h2>${esc(w.seo.planHeading)}</h2>${agendaHtml}${pastHtml}`,
+  book: workshopHtml,
+  path: pastHtml + latestHtml,
+  room: pastHtml,
+  host: latestHtml,
+  about: corporateHtml + gettingThereHtml,
+  kolkata: corporateHtml + latestHtml + gettingThereHtml,
+  answers: latestHtml,
+  share: closed ? corporateHtml : workshopHtml,
+};
 
 for (const [key, page] of Object.entries(pages)) {
   const graphs = [
     organization,
+    {
+      "@type": "WebSite",
+      "@id": `${origin}/#website`,
+      name: brand,
+      alternateName: w.brand.formerName,
+      url: origin,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${origin}/#organization` },
+    },
     {
       "@type": "WebPage",
       name: page.title,
@@ -218,34 +277,34 @@ for (const [key, page] of Object.entries(pages)) {
       dateModified: modified,
     },
   ];
-  if (["home", "workshop", "book"].includes(key)) graphs.push(event);
+  // Home is about the company session, so it carries a workshop only while one
+  // can be booked.
+  if (["workshop", "book"].includes(key) || (key === "home" && !closed)) graphs.push(event);
+  if (["home", "about", "kolkata"].includes(key)) graphs.push(service);
   if (["home", "kolkata"].includes(key))
     graphs.push({
       "@type": "LocalBusiness",
       "@id": `${origin}/#localbusiness`,
-      name: "The AI Workshop",
+      name: brand,
+      alternateName: w.brand.formerName,
       address,
       geo,
       hasMap: w.venue.hasMap,
       telephone: w.phoneTel,
       email: w.supportEmail,
       url: origin,
-      image: eventImage,
+      image: brandImage,
       priceRange: "₹₹",
-      areaServed: {
-        "@type": "City",
-        name: "Kolkata",
-        containedInPlace: { "@type": "State", name: "West Bengal" },
-      },
+      areaServed: kolkata,
+      sameAs: [w.brand.instagram, w.brand.youtube],
     });
-  if (["home", "workshop", "answers"].includes(key))
-    graphs.push(faqSchemaFor(key));
+  if (faqsByPage[key]) graphs.push(faqSchemaFor(key));
   const structured = JSON.stringify(
     { "@context": "https://schema.org", "@graph": graphs },
     null,
     2,
   ).replace(/</g, "\\u003c");
-  const fallback = `<h1>${esc(key === "home" ? w.seo.homeHeading : page.title)}</h1><p>${esc(descriptions[key])}</p>${baseHtml}${["home", "kolkata"].includes(key) ? gettingThereHtml : ""}${key === "workshop" ? `<h2>${esc(w.seo.planHeading)}</h2>${agendaHtml}` : ""}${key === "home" ? `<h2>Venue, travel and refunds</h2>${localFaqHtml}` : ""}${["workshop", "answers"].includes(key) ? `<h2>Questions and answers</h2>${faqListHtml(faqsFor(key))}` : ""}<p><a href="/workshop">Workshop details</a> · <a href="/book">${closed ? "Ask about the next workshop" : "Reserve your seat"}</a> · <a href="/room">The June workshop</a> · <a href="/about">About</a></p>`;
+  const fallback = `<h1>${esc(key === "home" ? w.seo.homeHeading : page.title.split(" | ")[0])}</h1><p>${esc(descriptions[key])}</p>${bodyHtml[key]}${faqsByPage[key] ? `<h2>Questions and answers</h2>${faqListHtml(faqsByPage[key])}` : ""}${contactHtml}${linksHtml}`;
   write(
     key === "home" ? "index.html" : `${key}.html`,
     `<!DOCTYPE html>
@@ -260,12 +319,12 @@ for (const [key, page] of Object.entries(pages)) {
   <meta name="description" content="${esc(page.description)}" />
   <link rel="canonical" href="${origin}${page.path}" />
   <meta name="robots" content="${key === "book" ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}" />
-  <meta name="theme-color" content="#c8553d" />
+  <meta name="theme-color" content="#17150f" />
   <meta name="geo.region" content="IN-WB" />
   <meta name="geo.placename" content="Salt Lake, Kolkata" />
   <meta name="geo.position" content="${w.venue.latitude};${w.venue.longitude}" />
   <meta name="ICBM" content="${w.venue.latitude}, ${w.venue.longitude}" />
-  <meta property="og:site_name" content="The AI Workshop" />
+  <meta property="og:site_name" content="${esc(brand)}" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="${esc(page.ogTitle)}" />
@@ -273,17 +332,17 @@ for (const [key, page] of Object.entries(pages)) {
   <meta property="og:url" content="${origin}${page.path}" />
   <meta property="og:image" content="${page.ogImage}" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="${page.ogImage === eventImage ? "630" : "900"}" />
-  <meta property="og:image:alt" content="${esc(page.ogImage === eventImage ? `${w.title} — ${dayMonth} ${year}, Salt Lake, Kolkata` : "Participants at The AI Workshop’s first session in June 2026")}" />
+  <meta property="og:image:height" content="${page.ogImage === roomImage ? "900" : "630"}" />
+  <meta property="og:image:alt" content="${esc(imageAlt[page.ogImage] || `${w.title}, ${dayMonth} ${year}, Salt Lake, Kolkata`)}" />
   <meta property="article:modified_time" content="${modified}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(page.ogTitle)}" />
   <meta name="twitter:description" content="${esc(page.ogDescription)}" />
   <meta name="twitter:image" content="${page.ogImage}" />
-  <link rel="alternate" type="application/rss+xml" title="The AI Workshop" href="${origin}/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="${esc(brand)}" href="${origin}/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Pixelify+Sans:wght@600&family=Poppins:wght@400;500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet" />
   <script type="application/ld+json">${structured}</script>
 </head>
 <body class="font-sans">
@@ -298,18 +357,21 @@ ${key === "book" && !closed ? '<script src="https://checkout.razorpay.com/v1/che
 }
 
 json("public/ai/faq.json", {
-  name: "The AI Workshop FAQ",
+  name: `${brand}: questions and answers`,
   url: `${origin}/answers`,
   faqs: pack.prompts.map((p) => ({ question: p.value, answer: p.answer })),
 });
 json("public/ai/summary.json", {
-  name: "The AI Workshop",
+  name: brand,
+  formerly: w.brand.formerName,
   description: w.mission,
   url: origin,
   updated: modified,
   offline_only: true,
   location: w.location,
   contact: { email: w.supportEmail, telephone: w.phoneTel },
+  channels: [w.brand.instagram, w.brand.youtube],
+  company_session: { what: corp.sub, keeps: corp.takeaways, price: "On request" },
   [closed ? "last_workshop" : "next_workshop"]: {
     title: w.title,
     date: w.dateIso,
@@ -320,12 +382,13 @@ json("public/ai/summary.json", {
   },
 });
 json("public/ai/service.json", {
-  name: "The AI Workshop",
+  name: brand,
   description: w.mission,
   url: origin,
   capabilities: [
-    "Offline, hands-on AI workshops for non-techies",
-    "One practical use-case project per session",
+    "Half-day AI session for one company team, at their office in Kolkata",
+    ...corp.takeaways.map((item) => `After the company session: ${item}`),
+    "Sunday AI workshops for people with no coding background, Salt Lake, Kolkata",
     ...w.outcomes,
   ],
   ...(closed ? { last_workshop: w.title, bookings: "closed" } : { next_workshop: w.title, priceINR: w.price }),
@@ -338,8 +401,10 @@ const links = Object.entries(pages)
       `- [${page.title}](${origin}${page.path}): ${page.description}`,
   )
   .join("\n");
-const faqText = w.faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n");
-const brief = `# The AI Workshop\n\n> ${w.mission}\n\nUpdated ${modified}.\n\n## ${closed ? "Past workshop" : "Next workshop"}\n\n${w.title}\n\n${facts}\n\n${w.description}\n\n## What participants take home\n\n${w.outcomes.map((o) => `- ${o}`).join("\n")}\n\n## Earlier workshops\n\n${history}\n\n## Preparation\n\n${w.bringLabel}\n\n## Pages\n\n${links}\n\n## Optional\n\n- [About in Markdown](${origin}/about.md)\n- [Kolkata in Markdown](${origin}/kolkata.md)\n- [Full public brief](${origin}/llms-full.txt)\n\n## Questions\n\n${faqText}\n`;
+const faqText = [...corp.faqs, ...w.faqs].map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n");
+const bullets = (items) => items.map((item) => `- ${item}`).join("\n");
+const corporateText = `## For companies\n\n${corporateLine}\n\n${bullets(corp.teams.map((team) => `${team.name}: ${team.covers}`))}\n\nYour team keeps:\n\n${bullets(corp.takeaways)}\n\nAsk for a quote: ${origin}/#quote or ${w.phoneDisplay}.`;
+const brief = `# ${brand}\n\n> ${w.mission}\n\nFormerly ${w.brand.formerName}. Updated ${modified}.\n\n${corporateText}\n\n## ${closed ? "Past workshop" : "Next workshop"}\n\n${w.title}\n\n${facts}\n\n${w.description}\n\n## ${closed ? "What participants took home" : "What participants take home"}\n\n${bullets(w.outcomes)}\n\n## Earlier workshops\n\n${history}\n\n${closed ? "" : `## Preparation\n\n${w.bringLabel}\n\n`}## Pages\n\n${links}\n\n## Channels\n\n- [Instagram](${w.brand.instagram})\n- [YouTube](${w.brand.youtube})\n\n## Optional\n\n- [About in Markdown](${origin}/about.md)\n- [Kolkata in Markdown](${origin}/kolkata.md)\n- [Full public brief](${origin}/llms-full.txt)\n\n## Questions\n\n${faqText}\n`;
 write("public/llms.txt", brief);
 write(
   "public/llms-full.txt",
@@ -348,15 +413,15 @@ write(
 for (const key of ["about", "kolkata", "answers"])
   write(
     `public/${key}.md`,
-    `# ${titles[key]}\n\n${descriptions[key]}\n\n${facts}\n\n${history}\n\n${faqText}\n\n[Workshop details](${origin}/workshop)\n`,
+    `# ${titles[key]}\n\n${descriptions[key]}\n\n${corporateText}\n\n## Sunday workshops\n\n${w.title}. ${facts}\n\n${history}\n\n${faqText}\n\n[Workshop details](${origin}/workshop)\n`,
   );
 write(
   "public/.well-known/ai.txt",
-  `The AI Workshop\n${w.mission}\nPublic brief: ${origin}/llms.txt\n${closed ? "Past workshop" : "Current workshop"}: ${origin}/workshop\nUpdated: ${modified}\n`,
+  `${brand}\n${w.mission}\nPublic brief: ${origin}/llms.txt\n${closed ? "Past workshop" : "Current workshop"}: ${origin}/workshop\nUpdated: ${modified}\n`,
 );
 write(
   "public/feed.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>The AI Workshop</title><link>${origin}</link><description>${esc(w.mission)}</description><item><title>${esc(w.title)}</title><link>${origin}/workshop</link><guid>${origin}/workshop#${w.slug}</guid><description>${esc(w.description + " " + facts)}</description></item></channel></rss>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(brand)}</title><link>${origin}</link><description>${esc(w.mission)}</description><item><title>${esc(w.title)}</title><link>${origin}/workshop</link><guid>${origin}/workshop#${w.slug}</guid><description>${esc(w.description + " " + facts)}</description></item></channel></rss>\n`,
 );
 write(
   "public/sitemap.xml",

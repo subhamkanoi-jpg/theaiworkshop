@@ -4,15 +4,14 @@
  * workshop.json — that object is what the JSON-LD graph emits, and a local pack
  * is built on these agreeing everywhere they appear. */
 export const LOCAL = {
-  name: "The AI Workshop",
-  legalName: "The AI Workshop",
-  aliases: ["AI Workshop Kolkata", "AI Workshop Salt Lake", "theaiworkshop.in"] as const,
+  name: "The Indian AI Workshop",
+  aliases: ["The AI Workshop", "AI Workshop Kolkata", "AI Workshop Salt Lake", "theaiworkshop.in"] as const,
   url: "https://theaiworkshop.in/",
   email: "theaiworkshop.in@gmail.com",
   phoneTel: "+919830715557",
   phoneDisplay: "+91 98307 15557",
   phoneSchema: "+91-98307-15557",
-  venueName: "The AI Workshop Hub",
+  venueName: "The Indian AI Workshop",
   street: "Salt Lake, Sector 1",
   locality: "Bidhannagar, Kolkata",
   region: "West Bengal",
@@ -24,12 +23,15 @@ export const LOCAL = {
   lat: 22.5867,
   lng: 88.4077,
   mapsUrl: "https://maps.google.com/?q=Salt+Lake+Sector+1+Kolkata",
-  instagram: "https://www.instagram.com/theaiworkshop.in",
+  instagram: "https://www.instagram.com/theindianaiworkshop/",
   languages: ["en", "hi", "bn"] as const,
   priceRange: "₹₹",
 } as const;
 
 export const LOCAL_KEYWORDS = [
+  "corporate AI training Kolkata",
+  "AI training for employees Kolkata",
+  "AI workshop for companies Kolkata",
   "AI workshop Kolkata",
   "AI classes Kolkata",
   "learn AI Kolkata",

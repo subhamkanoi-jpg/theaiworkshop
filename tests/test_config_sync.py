@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "workshop.json").read_text(encoding="utf-8"))
 ORIGIN = CFG["origin"]
 CLOSED = CFG.get("bookingClosed", False)
+BRAND = CFG["brand"]
+CORPORATE = CFG["corporate"]
 PAGE_KEYS = ("kolkata", "workshop", "path", "room", "host", "about", "answers", "share")
 
 
@@ -21,7 +23,7 @@ def graph_of(text):
 
 
 def test_html_matches_workshop_json():
-    for filename in ("index.html", "book.html", "workshop.html"):
+    for filename in ("book.html", "workshop.html"):
         text = (ROOT / filename).read_text(encoding="utf-8")
         assert CFG["title"] in text
         assert CFG["startDate"] in text
@@ -49,7 +51,10 @@ def test_local_seo_pages_exist():
         text = (ROOT / f"{name}.html").read_text(encoding="utf-8")
         assert 'id="geo-fallback"' in text
         assert 'lang="en-IN"' in text
-        assert CFG["title"] in text
+        assert BRAND["name"] in text
+        # A page must not be an empty shell for a crawler that runs no scripts.
+        fallback = text.split('id="geo-fallback"', 1)[1].split("</main>", 1)[0]
+        assert CFG["phoneDisplay"] in fallback and "<h1>" in fallback, name
     assert "Learn AI in Kolkata" in (ROOT / "kolkata.html").read_text(encoding="utf-8")
     assert "LocalBusiness" in (ROOT / "index.html").read_text(encoding="utf-8")
     sitemap = (ROOT / "public/sitemap.xml").read_text(encoding="utf-8")
@@ -104,13 +109,22 @@ def test_geo_discovery_files():
 
 def test_elmo_prompt_pack():
     pack = json.loads((ROOT / "src/seo/elmo.json").read_text(encoding="utf-8"))
-    assert pack["brand"]["name"] == "The AI Workshop"
-    assert len(pack["prompts"]) == len(CFG["faqs"])
+    assert pack["brand"]["name"] == BRAND["name"]
+    assert BRAND["formerName"] in pack["brand"]["aliases"]
+    # Company questions first, then the workshop's: the two groups on /answers.
+    sources = [(faq, "company", "/") for faq in CORPORATE["faqs"]]
+    sources += [(faq, "workshop", "/workshop") for faq in CFG["faqs"]]
+    assert len(pack["prompts"]) == len(sources)
+    assert len({prompt["id"] for prompt in pack["prompts"]}) == len(sources)
     faqs = json.loads((ROOT / "public/ai/faq.json").read_text(encoding="utf-8"))
-    for prompt, source, public in zip(pack["prompts"], CFG["faqs"], faqs["faqs"]):
+    assert len(faqs["faqs"]) == len(sources)
+    for prompt, (source, tag, cite), public in zip(pack["prompts"], sources, faqs["faqs"]):
         assert prompt["value"] == source["q"] == public["question"]
-        assert source["a"] in prompt["answer"] == public["answer"]
-        assert prompt["cite"] == "/workshop"
+        assert prompt["answer"] == source["a"] == public["answer"]
+        assert tag in prompt["tags"]
+        assert prompt["cite"] == cite
+    page = (ROOT / "src/pages/AnswersPage.tsx").read_text(encoding="utf-8")
+    assert 'tag: "company"' in page and 'tag: "workshop"' in page
 
 
 def test_python_backend_loads_same_price():
@@ -155,21 +169,57 @@ def test_geo_meta_tags_on_every_shell():
         assert '<meta property="og:locale" content="en_IN" />' in text
 
 
-def test_home_head_targets_the_local_query():
+def test_home_head_targets_companies_in_kolkata():
     text = html("index.html")
+    title, description = CFG["seo"]["homeTitle"], CFG["seo"]["homeDescription"]
+    assert f"<title>{title}</title>" in text
+    assert description in text
+    assert "Corporate AI Training" in title and "Kolkata" in title and BRAND["name"] in title
+    assert len(title) <= 60 and len(description) <= 160, "Google would cut this off"
+    # Nothing to book on the home page while bookings are closed.
     if CLOSED:
-        assert "<title>The AI Workshop | Past session:" in text
-        assert "The next workshop date has not been announced." in text
-    else:
-        assert f"<title>{CFG['seo']['homeTitle']}</title>" in text
-        assert CFG["seo"]["homeDescription"] in text
+        assert "Reserve your seat" not in text and "InStock" not in text
     assert (
         'content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"'
         in text
     )
-    og_path = "/meetup1/group-selfie.jpg" if CLOSED else CFG["ogImage"]
-    assert f'<meta property="og:image" content="{ORIGIN}{og_path}" />' in text
+    share = "/assets/og-the-indian-ai-workshop.jpg"
+    assert f'<meta property="og:image" content="{ORIGIN}{share}" />' in text
+    card = ROOT / "public" / share.lstrip("/")
+    assert card.is_file() and card.stat().st_size < 300_000, "WhatsApp drops heavy previews"
     assert (ROOT / "public" / CFG["ogImage"].lstrip("/")).is_file()
+
+
+def test_company_session_is_described_as_a_service():
+    graph = graph_of(html("index.html"))
+    service = next(i for i in graph if i["@type"] == "Service")
+    assert service["serviceType"] == "Corporate AI training"
+    assert service["provider"]["@id"] == f"{ORIGIN}/#organization"
+    # The page says "get a quote", so the markup may not state a price either.
+    assert "offers" not in service
+    organization = next(i for i in graph if i["@type"] == "EducationalOrganization")
+    assert organization["sameAs"] == [BRAND["instagram"], BRAND["youtube"]]
+    has_event = any(i["@type"] == "EducationEvent" for i in graph)
+    assert has_event == (not CLOSED), "home lists a workshop only while it can be booked"
+
+
+def test_one_brand_name_everywhere():
+    """The old name survives only as an alternate name for search engines."""
+    old = re.compile(r"(?<!Indian )\bAI Workshop\b")
+    allowed = (BRAND["formerName"], "AI Workshop Kolkata", "AI Workshop Salt Lake", "First AI Workshop")
+    paths = list(ROOT.glob("*.html")) + list((ROOT / "public").glob("*.txt"))
+    paths += list((ROOT / "public").glob("*.md")) + list((ROOT / "public/ai").glob("*.json"))
+    paths += [ROOT / "public/feed.xml", ROOT / "public/.well-known/ai.txt", ROOT / "public/favicon.svg"]
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        assert f'<title>{BRAND["formerName"]}' not in text, path.name
+        assert f'og:site_name" content="{BRAND["formerName"]}' not in text, path.name
+        for phrase in allowed:
+            text = text.replace(phrase, "")
+        assert not old.search(text), f"Old brand name in {path.name}"
+    for path in [*ROOT.glob("src/**/*.tsx"), ROOT / "api/index.py"]:
+        text = path.read_text(encoding="utf-8")
+        assert BRAND["formerName"] not in text, f"Old brand name in {path.name}"
 
 
 def test_seo_copy_names_the_current_offer():
@@ -179,10 +229,10 @@ def test_seo_copy_names_the_current_offer():
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December",
     ][month - 1]
-    short = f"{day} {month_name[:3]}"
     seo = CFG["seo"]
-    for key in ("homeTitle", "homeOgTitle", "homeDescription"):
-        assert short in seo[key], f"seo.{key} should name {short!r}"
+    pages = json.loads((ROOT / "src/seo/pages.json").read_text(encoding="utf-8"))
+    assert f"{day} {month_name}" in pages["workshop"]["title"]
+    assert f"{day} {month_name}" in pages["workshop"]["description"]
     assert f"{day} {month_name}" in seo["workshopDescription"]
     assert f"₹{CFG['price']}" in seo["workshopDescription"]
     lead = CFG["lead"]
@@ -195,7 +245,7 @@ def test_seo_copy_names_the_current_offer():
 
 
 def test_event_carries_the_full_local_entity():
-    event = next(i for i in graph_of(html("index.html")) if i["@type"] == "EducationEvent")
+    event = next(i for i in graph_of(html("workshop.html")) if i["@type"] == "EducationEvent")
     venue = CFG["venue"]
     assert event["@id"] == f"{ORIGIN}/#event"
     assert event["doorTime"] == CFG["doorTime"]
@@ -224,13 +274,17 @@ def test_nap_is_identical_across_every_entity():
     """Organization, LocalBusiness and the Event's Place must share one address."""
     graph = graph_of(html("index.html"))
     addresses = [i["address"] for i in graph if isinstance(i.get("address"), dict)]
-    addresses.append(next(i for i in graph if i["@type"] == "EducationEvent")["location"]["address"])
+    event = next(i for i in graph_of(html("workshop.html")) if i["@type"] == "EducationEvent")
+    addresses.append(event["location"]["address"])
     assert len(addresses) >= 3
     assert all(a == addresses[0] for a in addresses), "NAP drift between entities"
     local_ts = (ROOT / "src/seo/local.ts").read_text(encoding="utf-8")
     assert f'lat: {CFG["venue"]["latitude"]}' in local_ts
     assert f'lng: {CFG["venue"]["longitude"]}' in local_ts
     assert CFG["venue"]["hasMap"] in local_ts
+    assert f'name: "{BRAND["name"]}"' in local_ts
+    assert f'venueName: "{CFG["venue"]["name"]}"' in local_ts
+    assert BRAND["instagram"] in local_ts
 
 
 def test_faq_schema_is_single_and_visible_on_page():
@@ -241,16 +295,16 @@ def test_faq_schema_is_single_and_visible_on_page():
     assert len(faqs) == 1, "more than one FAQPage on a single page"
     assert faqs[0]["@id"] == f"{ORIGIN}/#faq"
     names = [q["name"] for q in faqs[0]["mainEntity"]]
-    # Home renders the local questions only; the rest live on /workshop and
-    # /answers, and schema may not claim answers a page does not show.
-    assert len(names) == len(CFG["localFaqs"])
+    # Home renders the company questions only; the workshop's live on /workshop
+    # and /answers, and schema may not claim answers a page does not show.
+    assert len(names) == len(CORPORATE["faqs"])
     fallback = text.split('id="geo-fallback"', 1)[1]
-    for faq in CFG["localFaqs"]:
+    for faq in CORPORATE["faqs"]:
         assert faq["q"] in names
         # Present in the crawlable shell, and rendered by the React page too.
         assert faq["q"].replace("&", "&amp;") in fallback
     app = (ROOT / "src/App.tsx").read_text(encoding="utf-8")
-    assert "workshopContent.localFaqs.map" in app
+    assert "<Faqs items={CORPORATE.faqs}" in app
 
 
 def test_page_copy_does_not_contradict_the_venue_faqs():
@@ -263,14 +317,20 @@ def test_page_copy_does_not_contradict_the_venue_faqs():
 def test_each_page_declares_only_the_faqs_it_renders():
     """FAQ structured data may not answer questions its page does not show."""
     expected = {
-        "index.html": len(CFG["localFaqs"]),
+        "index.html": len(CORPORATE["faqs"]),
         "workshop.html": 5,
-        "answers.html": len(CFG["faqs"]),
+        "answers.html": len(CORPORATE["faqs"]) + len(CFG["faqs"]),
     }
     for name, count in expected.items():
         faqs = [i for i in graph_of(html(name)) if i["@type"] == "FAQPage"]
         assert len(faqs) == 1, f"{name} should carry exactly one FAQPage"
         assert len(faqs[0]["mainEntity"]) == count, name
+    # The travel questions are about a session you can book, so /kolkata shows and
+    # declares them only while bookings are open.
+    kolkata = [i for i in graph_of(html("kolkata.html")) if i["@type"] == "FAQPage"]
+    assert len(kolkata) == (0 if CLOSED else 1)
+    source = (ROOT / "src/pages/KolkataPage.tsx").read_text(encoding="utf-8")
+    assert re.search(r"!BOOKING_CLOSED && \([^!]*workshopContent\.localFaqs", source, re.S)
     # The five on /workshop are the first five, and the page slices the same way.
     page = (ROOT / "src/pages/WorkshopPage.tsx").read_text(encoding="utf-8")
     assert "workshopContent.faqs.slice(0, 5)" in page

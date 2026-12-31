@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { trackBeginCheckout, trackPurchase, trackContact } from "@/analytics";
 import {
+  BRAND,
   PRICE,
   WORKSHOP_TITLE,
   WORKSHOP_DATE_LABEL,
@@ -113,7 +113,7 @@ export function Registration() {
         key: orderData.razorpay_key_id,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "The AI Workshop",
+        name: BRAND.name,
         description: `Workshop Registration. ${WORKSHOP_DATE_LABEL}`,
         order_id: orderData.order_id,
         prefill: {
@@ -122,7 +122,7 @@ export function Registration() {
           contact: phone,
         },
         theme: {
-          color: "#c8553d",
+          color: "#f5a800",
         },
         handler: async function (response: {
           razorpay_payment_id: string;
@@ -171,7 +171,7 @@ export function Registration() {
   return (
     <div data-reveal-children className="grid md:grid-cols-2 gap-6 items-start">
       {/* Offer summary */}
-      <Card className="order-2 md:order-1 border-primary/20 bg-primary/5">
+      <Card className="order-2 md:order-1">
         <CardContent className="p-5 sm:p-8">
           <div className="flex items-end gap-3">
             <span className="text-4xl font-extrabold text-foreground flex items-center">
@@ -183,7 +183,7 @@ export function Registration() {
               Community price
             </span>
           </div>
-          <p className="mt-1 text-sm font-medium text-primary">
+          <p className="mt-1 text-sm font-medium">
             {WORKSHOP_TITLE}
           </p>
 
@@ -194,7 +194,7 @@ export function Registration() {
                 className="flex items-center justify-between gap-3 text-sm"
               >
                 <span className="flex items-start gap-2 text-foreground">
-                  <BadgeCheck className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                  <BadgeCheck className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
                   {row.item}
                 </span>
                 <span className="text-muted-foreground whitespace-nowrap">
@@ -240,7 +240,7 @@ export function Registration() {
 
               <div className="mt-6 rounded-xl border border-[#25D366]/30 bg-[#25D366]/5 p-5 text-left">
                 <p className="text-sm font-bold text-foreground flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#25D366] text-white text-xs">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#25D366] text-foreground text-xs">
                     1
                   </span>
                   One last step
@@ -255,7 +255,7 @@ export function Registration() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackContact("whatsapp")}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1ebe57] transition-colors"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-semibold text-foreground"
                 >
                   <MessageCircle className="h-5 w-5" /> Join the Workshop Group
                 </a>
@@ -274,8 +274,8 @@ export function Registration() {
                     onClick={() => setPaymentMethod("online")}
                     className={`flex flex-col items-center justify-center gap-1 rounded-xl border-2 p-3 min-h-[4.25rem] text-sm font-medium transition-colors ${
                       paymentMethod === "online"
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-border bg-background text-muted-foreground hover:border-primary/40"
+                        ? "border-border bg-[#ffc437] text-foreground"
+                        : "border-border/40 bg-background text-muted-foreground hover:border-border"
                     }`}
                   >
                     <Lock className="h-4 w-4" />
@@ -289,8 +289,8 @@ export function Registration() {
                     onClick={() => setPaymentMethod("venue")}
                     className={`flex flex-col items-center justify-center gap-1 rounded-xl border-2 p-3 min-h-[4.25rem] text-sm font-medium transition-colors ${
                       paymentMethod === "venue"
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-border bg-background text-muted-foreground hover:border-primary/40"
+                        ? "border-border bg-[#ffc437] text-foreground"
+                        : "border-border/40 bg-background text-muted-foreground hover:border-border"
                     }`}
                   >
                     <Phone className="h-4 w-4" />
@@ -370,10 +370,9 @@ export function Registration() {
                   {error}
                 </p>
               )}
-              <Button
+              <button
                 type="submit"
-                size="lg"
-                className="w-full mt-2 min-h-12 text-base"
+                className="btn mt-2 w-full"
                 disabled={loading}
               >
                 {loading
@@ -382,7 +381,7 @@ export function Registration() {
                     ? `Reserve · pay ${inr(PRICE)} at venue`
                     : `Pay ${inr(PRICE)}`}
                 {!loading && <ArrowRight className="ml-2 h-5 w-5" />}
-              </Button>
+              </button>
               {paymentMethod === "online" && (
                 <div className="flex items-center justify-center gap-4 pt-1 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
@@ -398,7 +397,7 @@ export function Registration() {
                 <a
                   href={`tel:${PHONE_TEL}`}
                   onClick={() => trackContact("phone")}
-                  className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold underline underline-offset-4"
                 >
                   <Phone className="h-3.5 w-3.5" /> {PHONE_DISPLAY}
                 </a>

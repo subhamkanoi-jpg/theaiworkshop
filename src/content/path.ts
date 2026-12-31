@@ -1,45 +1,34 @@
-import { workshopContent, WORKSHOP_MONTH } from "@/config";
+import { BOOKING_CLOSED, WORKSHOP_CHAPTER, WORKSHOP_MONTH, workshopContent } from "@/config";
 
 type Workshop = {
-  number: number;
-  date: string;
+  when: string;
   title: string;
-  chapter: string;
-  artifact: string;
-  status: "shipped" | "next";
-  /** Where the card links, if anywhere. September has no page of its own. */
+  /** What people left with. */
+  made: string;
+  picture: string;
   href?: string;
-  linkLabel?: string;
 };
 
 export const archive: Workshop[] = [
   {
-    number: 1,
-    date: "June 2026",
-    title: "Build and host a website",
-    chapter: "First workshop",
-    artifact: "Websites, live by the end of the day.",
-    status: "shipped",
+    when: "June 2026",
+    title: "Websites",
+    made: "Live the same day",
+    picture: "/pop/laptop.webp",
     href: "/room",
-    linkLabel: "See the June workshop →",
   },
   {
-    number: 3,
-    date: "September 2026",
+    when: "September 2026",
     title: "AI video ads",
-    chapter: "Third workshop",
-    artifact: "A vertical AI video ad, built from a brief.",
-    status: "shipped",
+    made: "One vertical ad each",
+    picture: "/pop/clapper.webp",
   },
   {
-    number: workshopContent.number,
-    date: workshopContent.dateLabel,
-    title: workshopContent.title,
-    chapter: "Next project",
-    artifact: "One automation running, plus the blueprint.",
-    status: "next",
+    when: `${WORKSHOP_MONTH} ${workshopContent.dateIso.slice(0, 4)}`,
+    title: BOOKING_CLOSED ? "AI automation" : WORKSHOP_CHAPTER,
+    made: "Leads, emails and a bot",
+    picture: "/pop/robot.webp",
     href: "/workshop",
-    linkLabel: `See the ${WORKSHOP_MONTH} plan →`,
   },
 ];
 

@@ -1,6 +1,6 @@
 /**
  * Seeds v-serpbear (https://github.com/djav1985/v-serpbear) with Kolkata
- * keywords. Map-pack matching uses businessName "The AI Workshop".
+ * keywords. Map-pack matching uses businessName "The Indian AI Workshop".
  *
  *   set SERPBEAR_URL=http://localhost:3030
  *   set SERPBEAR_APIKEY=...

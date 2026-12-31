@@ -169,6 +169,85 @@ def test_become_host_accepts_a_captain(monkeypatch):
     assert sent[0][0] == "Ada Lovelace"
 
 
+QUOTE = {
+    "name": "Ada Lovelace",
+    "phone": "98307 15557",
+    "company": "Example & Sons",
+    "team_size": "10–25",
+}
+
+
+def _capture_mail(monkeypatch, sends=True):
+    sent = []
+
+    def fake_send(msg, _smtp_email, _smtp_password, to_addr):
+        sent.append((msg, to_addr))
+        return sends
+
+    monkeypatch.setattr("api.index._smtp", lambda: ("from@example.com", "pw"))
+    monkeypatch.setattr("api.index._send", fake_send)
+    return sent
+
+
+def test_quote_request_reaches_the_team(monkeypatch):
+    monkeypatch.delenv("ADMIN_EMAIL", raising=False)
+    # A company can ask while the public workshop is closed.
+    monkeypatch.setitem(booking.W, "bookingClosed", True)
+    sent = _capture_mail(monkeypatch)
+    res = client.post("/api/quote", json=QUOTE)
+    assert res.status_code == 200 and res.json() == {"ok": True}
+    msg, to_addr = sent[0]
+    assert to_addr == booking.SUPPORT_EMAIL
+    body = msg.get_payload()[0].get_payload(decode=True).decode("utf-8")
+    for value in ("Ada Lovelace", "98307 15557", "Example &amp; Sons", "10–25"):
+        assert value in body
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"name": " "}, {"company": ""}, {"phone": "12345"}, {"team_size": "everyone"}, {"team_size": ""}],
+)
+def test_quote_request_rejects_incomplete_details(change, monkeypatch):
+    sent = _capture_mail(monkeypatch)
+    res = client.post("/api/quote", json={**QUOTE, **change})
+    assert res.status_code == 400
+    assert sent == []
+
+
+@pytest.mark.parametrize("smtp", ["missing", "failing"])
+def test_quote_request_never_thanks_someone_it_lost(smtp, monkeypatch):
+    if smtp == "missing":
+        monkeypatch.setattr("api.index._smtp", lambda: None)
+    else:
+        _capture_mail(monkeypatch, sends=False)
+    res = client.post("/api/quote", json=QUOTE)
+    assert res.status_code == 503
+    assert booking.PHONE_DISPLAY in res.json()["detail"]
+
+
+def test_quote_request_cannot_inject_html_or_headers(monkeypatch):
+    sent = _capture_mail(monkeypatch)
+    res = client.post(
+        "/api/quote",
+        json={**QUOTE, "name": "<img src=x>", "company": "Acme\r\nBcc: someone@example.com"},
+    )
+    assert res.status_code == 200
+    msg, _ = sent[0]
+    assert msg["Bcc"] is None
+    assert "\n" not in msg["Subject"] and "\r" not in msg["Subject"]
+    body = msg.get_payload()[0].get_payload(decode=True).decode("utf-8")
+    assert "<img src=x>" not in body and "&lt;img src=x&gt;" in body
+
+
+def test_team_sizes_match_the_form():
+    import json
+    from pathlib import Path
+
+    cfg = json.loads((Path(__file__).resolve().parent.parent / "workshop.json").read_text(encoding="utf-8"))
+    assert booking.TEAM_SIZES == cfg["corporate"]["teamSizes"] == booking._FALLBACK["corporate"]["teamSizes"]
+    assert booking.BRAND == cfg["brand"]["name"]
+
+
 def test_create_order_uses_server_amount(monkeypatch):
     fake = FakeClient()
     monkeypatch.setattr("api.index.get_client", lambda: (fake, "rzp_test_dummy"))

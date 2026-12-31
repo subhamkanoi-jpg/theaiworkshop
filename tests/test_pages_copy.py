@@ -19,33 +19,51 @@ def test_no_page_still_sells_september():
 
 def test_home_reads_its_copy_from_workshop_json():
     app = read("src/App.tsx")
-    # RUN itself is read by RunRail, which App renders; the heading and the
-    # closing line are the home page's own.
     for name in (
-        "HERO",
-        "STAGES",
-        "RUN_HEADING",
-        "FINISH_LINE",
-        "BELONG",
-        "STAY_HOME",
-        "TICKET_CHIPS",
-        "LEAD",
-        "AutomationRun",
-        "RunRail",
+        "CORPORATE.headline",
+        "CORPORATE.sub",
+        "CORPORATE.facts",
+        "CORPORATE.teams",
+        "CORPORATE.steps",
+        "CORPORATE.takeaways",
+        "CORPORATE.faqs",
+        "<QuoteForm",
+        "<PastWorkshops",
+        "<Reels",
     ):
-        assert re.search(rf"\b{name}\b", app), name
+        assert name in app, name
     assert "teaser-9x16" not in app
 
 
-def test_run_rail_is_shared_and_sized_from_run():
+def test_home_promises_only_what_the_company_session_is():
+    """The session is live demos and questions, in half a day, at their office."""
+    corporate = json.dumps(CFG["corporate"], ensure_ascii=False).lower()
+    for claim in ("hands-on", "certificate", "online", "guarantee", "₹", "trusted by"):
+        assert claim not in corporate, claim
+    assert len(CFG["corporate"]["teams"]) == len(CFG["corporate"]["takeaways"]) == 4
+    form = read("src/components/QuoteForm.tsx")
+    assert "CORPORATE.teamSizes" in form and "/api/quote" in form
+
+
+def test_drawn_scenes_are_never_passed_off_as_photos():
+    """Real photographs sit in junePhotos; everything in /pop/ is drawn or a
+    reel cover, and may not be listed there or placed in a photo print."""
+    config = read("src/config.ts")
+    photos = config[config.index("export const junePhotos") :]
+    assert "/meetup1/" in photos and "/pop/" not in photos
+    for path in ROOT.glob("src/**/*.tsx"):
+        for tag in re.findall(r"<Print\b[^>]*>", path.read_text(encoding="utf-8")):
+            assert "/pop/" not in tag, path.name
+
+
+def test_run_rail_is_sized_from_run():
     rail = read("src/components/RunRail.tsx")
     assert re.search(r"\bRUN\b", rail)
     assert "--run-cols" in rail and "RUN.length" in rail
-    for page in ("src/App.tsx", "src/pages/WorkshopPage.tsx"):
-        text = read(page)
-        assert "<RunRail" in text, page
-        # The tiles live in one place; the pages must not rebuild them.
-        assert "Block {String(i + 1)" not in text, page
+    page = read("src/pages/WorkshopPage.tsx")
+    assert "<RunRail" in page
+    # The tiles live in one place; the page must not rebuild them.
+    assert "RUN.map" not in page
 
 
 def test_every_outcome_has_a_spec():
@@ -79,8 +97,6 @@ def test_reply_time_is_the_hourly_poll_not_minutes():
     assert "within minutes" not in json.dumps(CFG)
     assert "within the hour" in CFG["description"]
     assert "within the hour" in CFG["outcomes"][2]
-    rule = read("src/components/KitchenRule.tsx")
-    assert "1 hour" in rule and "15 min" not in rule
     run = read("src/components/AutomationRun.tsx")
     assert '"12:41"' in run and '"1:00"' in run and "12:04" not in run
 

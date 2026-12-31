@@ -16,17 +16,17 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
+    <nav aria-label="Breadcrumb" className="mb-6 text-sm font-medium">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {all.map((c, i) => (
           <li key={`${c.label}-${i}`} className="inline-flex items-center gap-2">
             {i > 0 && <span aria-hidden="true">/</span>}
             {c.href && i < all.length - 1 ? (
-              <a href={c.href} className="hover:text-foreground">
+              <a href={c.href} className="underline-offset-4 hover:underline">
                 {c.label}
               </a>
             ) : (
-              <span className="text-foreground">{c.label}</span>
+              <span>{c.label}</span>
             )}
           </li>
         ))}

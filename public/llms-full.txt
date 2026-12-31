@@ -1,8 +1,26 @@
-# The AI Workshop
+# The Indian AI Workshop
 
-> An offline space for non-techies to put AI to work, one real use-case project at a time.
+> We take the fuss out of AI: half-day sessions for company teams at their office in Kolkata, and hands-on Sunday workshops in Salt Lake.
 
-Updated 2026-10-19.
+Formerly The AI Workshop. Updated 2026-12-31.
+
+## For companies
+
+A half-day AI session at your office in Kolkata. We come to your office. We show it live. Your team asks anything.
+
+- Sales & marketing: Proposals, follow-ups, campaigns
+- HR & admin: Job posts, policies, onboarding
+- Finance & operations: Reports, Excel, vendor mails, SOPs
+- Customer support: Replies, FAQs, complaint notes
+
+Your team keeps:
+
+- A prompt sheet for your team
+- The slides or a recording
+- Do’s and don’ts on data
+- Follow-up support
+
+Ask for a quote: https://theaiworkshop.in/#quote or +91 98307 15557.
 
 ## Past workshop
 
@@ -12,7 +30,7 @@ Sunday, 25 October 2026, 12:00 PM – 4:00 PM. Salt Lake, Kolkata. Bookings clos
 
 Walk in with the questions your customers keep asking. Walk out at 4:00 PM with an automation running for your business: every new enquiry gets a personal AI-written reply within the hour, three follow-up emails that stop once the lead replies, and a Telegram bot that answers from your own price list. Four hours, offline, no coding.
 
-## What participants take home
+## What participants took home
 
 - The business brief: one page that teaches every automation your offer, your prices, your tone, and the things it must never say
 - Lead capture: a live form that drops every enquiry into one Google Sheet, with nothing copied by hand
@@ -24,21 +42,22 @@ Walk in with the questions your customers keep asking. Walk out at 4:00 PM with 
 
 Our first workshop in June 2026 was about making websites and hosting them; in September 2026 the session was AI video ads. Each workshop stands alone; no earlier session is required.
 
-## Preparation
-
-A laptop and charger. This is four hours of building, not a talk. Bring your phone with Telegram installed, your price list or menu, the five questions customers ask you most, and the email you send when someone enquires. No business of your own yet? We hand you a sample one at the table.
-
 ## Pages
 
-- [The AI Workshop | Past session: 25 October](https://theaiworkshop.in/): Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.
+- [Corporate AI Training in Kolkata | The Indian AI Workshop](https://theaiworkshop.in/): A half-day AI session for your team, at your office in Kolkata. Live demos on real work for sales, HR, finance and support. No laptops needed. Get a quote.
 - [Build Your First AI Automation: Leads, Emails and a Bot | 25 October, Kolkata](https://theaiworkshop.in/workshop): Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.
-- [How We Learn | One Real AI Project at a Time](https://theaiworkshop.in/path): Learn AI through one real use-case project at a time. Offline workshops for non-techies in Salt Lake, Kolkata. Each session stands alone.
-- [The Room | Our First AI Workshop, June 2026](https://theaiworkshop.in/room): Photos, hosts, and websites from The AI Workshop’s first session in June 2026. An offline learning space for non-techies in Salt Lake, Kolkata.
-- [Host a Table | The AI Workshop, Kolkata](https://theaiworkshop.in/host): Help non-techies build a practical AI project in person. Host a table with The AI Workshop in Salt Lake, Kolkata.
-- [About The AI Workshop | Offline AI for Non-Techies](https://theaiworkshop.in/about): An offline space for non-techies to put AI to work, one real use-case project at a time. Based in Salt Lake, Kolkata, and hosted by Yogesh, Neeraj, and Subham Kanoi.
-- [Learn AI in Kolkata | Offline Workshop in Salt Lake](https://theaiworkshop.in/kolkata): Learn AI in Kolkata through practical offline workshops. Bookings closed. The next workshop date has not been announced.
-- [Questions and Answers | The AI Workshop](https://theaiworkshop.in/answers): Practical answers about The AI Workshop: October’s AI automation build, the free tools it runs on, privacy, venue, ticket, and what to bring.
-- [Share Build Your First AI Automation: Leads, Emails and a Bot | The AI Workshop](https://theaiworkshop.in/share): Past workshop: Build Your First AI Automation: Leads, Emails and a Bot, 25 October 2026, Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.
+- [Sunday AI Workshops in Kolkata | The Indian AI Workshop](https://theaiworkshop.in/path): Three Sunday workshops in Salt Lake, Kolkata so far: websites, AI video ads and AI automation. One project each time, no coding.
+- [The Room | Our First AI Workshop, June 2026](https://theaiworkshop.in/room): Photos from our first workshop in Salt Lake, Kolkata, June 2026: the room, the hosts, and the websites people made that day.
+- [Host a Table | The Indian AI Workshop](https://theaiworkshop.in/host): Captain a table at The Indian AI Workshop in Salt Lake, Kolkata. Eight people, one table: you guide, they build.
+- [About Us | The Indian AI Workshop](https://theaiworkshop.in/about): Yogesh, Neeraj and Subham Kanoi run The Indian AI Workshop in Kolkata. AI sessions for company teams, Sunday workshops, and @theindianaiworkshop on Instagram and YouTube.
+- [Learn AI in Kolkata | The Indian AI Workshop](https://theaiworkshop.in/kolkata): Looking for an AI course in Kolkata? Learn in person, in plain words, with no coding: a half-day session at your office, or a Sunday workshop in Salt Lake.
+- [Questions and Answers | The Indian AI Workshop](https://theaiworkshop.in/answers): Straight answers about our half-day AI sessions for company teams in Kolkata, and about the Sunday workshops in Salt Lake.
+- [Share | The Indian AI Workshop](https://theaiworkshop.in/share): Know a team stuck on AI? Send them The Indian AI Workshop: a half-day AI session at their office in Kolkata.
+
+## Channels
+
+- [Instagram](https://www.instagram.com/theindianaiworkshop/)
+- [YouTube](https://www.youtube.com/@theindianaiworkshop)
 
 ## Optional
 
@@ -47,6 +66,26 @@ A laptop and charger. This is four hours of building, not a talk. Bring your pho
 - [Full public brief](https://theaiworkshop.in/llms-full.txt)
 
 ## Questions
+
+### Where does it happen?
+
+At your office, in and around Kolkata. We come to you.
+
+### How long does it take?
+
+Half a day: three to four hours, with one team.
+
+### Does everyone need a laptop?
+
+No. It is mostly live demos and questions.
+
+### What do we keep afterwards?
+
+A prompt sheet for your team, the slides or a recording, a list of do’s and don’ts on data, and follow-up support.
+
+### What does it cost?
+
+It depends on the size of your team. Send us your number and we call you back with a quote.
 
 ### Who is leading it?
 

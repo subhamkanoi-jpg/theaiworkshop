@@ -1,410 +1,352 @@
-import { useEffect } from "react";
+import { Fragment, useEffect, type CSSProperties } from "react";
+import { ArrowRight, Instagram, Youtube } from "lucide-react";
 import { trackViewContent } from "@/analytics";
-import { usePageSeo } from "@/hooks/usePageSeo";
+import { Cast } from "@/components/Cast";
+import { Faqs } from "@/components/Faqs";
+import { Heading, Pic, Print, Scene, Tag, Win } from "@/components/pop";
+import { PastWorkshops } from "@/components/PastWorkshops";
+import { QuoteForm } from "@/components/QuoteForm";
+import { Reels } from "@/components/Reels";
 import { SiteShell } from "@/components/SiteChrome";
-import { AutomationRun } from "@/components/AutomationRun";
-import { KitchenRule } from "@/components/KitchenRule";
-import { ReserveButton } from "@/components/ReserveButton";
-import { RunRail } from "@/components/RunRail";
-import {
-  BOOKING_CLOSED,
-  WORKSHOP_DATE_LABEL,
-  WORKSHOP_DATE_SHORT,
-  WORKSHOP_DOOR_LABEL,
-  WORKSHOP_TIME_LABEL,
-  PRICE,
-  MARKET_VALUE,
-  TOTAL_SEATS,
-  inr,
-  hosts,
-  artifacts,
-  workshopContent,
-  HERO,
-  STAGES,
-  ARTIFACTS_HEADING,
-  RUN_HEADING,
-  FINISH_LINE,
-  BELONG,
-  STAY_HOME,
-  TICKET_CHIPS,
-  LEAD,
-} from "@/config";
-import { LOCAL } from "@/seo/local";
-import { ArrowRight, Check, Minus, MapPin } from "lucide-react";
+import { BRAND, CORPORATE, junePhotos } from "@/config";
+import { usePageSeo } from "@/hooks/usePageSeo";
+import { cn } from "@/lib/utils";
 
-/** "12:00 PM – 4:00 PM" → "4:00 PM". */
-const END_TIME =
-  WORKSHOP_TIME_LABEL.split("–").pop()?.trim() || WORKSHOP_TIME_LABEL;
+const crew = [
+  { src: "/pop/finance.webp", w: 423, h: 876, at: "left-[1%] lg:left-[7%] h-[88%]" },
+  { src: "/pop/hr.webp", w: 280, h: 877, at: "left-[20%] lg:left-[22%] h-[94%]" },
+  { src: "/pop/support.webp", w: 489, h: 868, at: "right-[19%] lg:right-[19%] h-[94%]" },
+  { src: "/pop/sales.webp", w: 471, h: 869, at: "right-[1%] lg:right-[5%] h-[90%]" },
+];
+
+const teamLook = [
+  { bg: "sc-sky", tone: "tag-blue", src: "/pop/sales.webp", w: 471, h: 869 },
+  { bg: "sc-marigold", tone: "tag-ink", src: "/pop/hr.webp", w: 280, h: 877 },
+  { bg: "sc-green", tone: "tag-green", src: "/pop/finance.webp", w: 423, h: 876 },
+  { bg: "sc-red", tone: undefined, src: "/pop/support.webp", w: 489, h: 868 },
+];
+
+const kept = [
+  { src: "/pop/clipboard.webp", w: 326, h: 410, tilt: "-rotate-3" },
+  { src: "/pop/vhs.webp", w: 398, h: 386, tilt: "rotate-3" },
+  { src: "/pop/police.webp", w: 346, h: 875, tilt: "" },
+  { src: "/pop/phone.webp", w: 418, h: 392, tilt: "-rotate-2" },
+];
+
+function Fuss() {
+  return (
+    <section className="scene sc-split" aria-label="Before and after">
+      <div className="mx-auto grid max-w-6xl md:grid-cols-2">
+        <div className="relative flex flex-col items-center px-4 pb-16 pt-12 md:pb-14 md:pr-14">
+          <Tag tilt={-3} tone="tag-ink" className="text-3xl sm:text-5xl">
+            The fuss
+          </Tag>
+          <div className="relative mt-20 w-full max-w-[25rem]">
+            <Pic
+              src="/pop/fuss.webp"
+              alt="A cartoon office worker tangled in cables at a messy desk"
+              width={567}
+              height={797}
+              className="mx-auto h-auto w-[78%]"
+            />
+            <Win title="search" className="absolute -left-1 -top-14 -rotate-3 sm:-left-8">
+              <p className="px-3 py-1.5 font-semibold">Will it take my job?</p>
+            </Win>
+            <Win title="browser" className="absolute -right-1 top-6 rotate-3 sm:-right-6">
+              <p className="px-3 py-1.5 font-semibold">84 tabs open</p>
+            </Win>
+            <Win title="update" className="absolute -right-1 top-[48%] -rotate-2 sm:-right-10">
+              <p className="px-3 py-1.5 font-semibold">3 new tools today</p>
+            </Win>
+            <Meter label="Anxiety" value="96%" fill="#ff6a5c" className="-left-1 bottom-0 sm:-left-8" />
+          </div>
+        </div>
+        <div className="relative flex flex-col items-center px-4 pb-14 pt-20 md:pl-16 md:pt-12">
+          <Tag tilt={3} tone="tag-green" className="text-3xl sm:text-5xl">
+            Minus the fuss
+          </Tag>
+          <div className="relative mt-20 w-full max-w-[25rem]">
+            <Pic
+              src="/pop/calm.webp"
+              alt="The same worker, feet up, with a glass of chai and one laptop"
+              width={689}
+              height={797}
+              className="mx-auto h-auto w-[78%]"
+            />
+            <p className="bubble absolute -top-12 right-2 text-lg" style={{ "--tail": "18%" } as CSSProperties}>
+              Oh. That’s it?
+            </p>
+            <Meter label="Curiosity" value="100%" fill="#3ddc84" className="-right-1 bottom-0 sm:-right-6" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Meter({
+  label,
+  value,
+  fill,
+  className,
+}: {
+  label: string;
+  value: string;
+  fill: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn("absolute grid justify-items-center gap-2", className)}>
+      <div className="meter" style={{ "--v": value, "--fill": fill } as CSSProperties} />
+      <Tag tone="tag-white" tilt={0} className="text-base">
+        {label}
+      </Tag>
+    </div>
+  );
+}
+
+/** What is on the big screen: one team task, being answered. Sized in the
+ *  picture's own width, so it stays inside the drawn screen at any size. */
+function LiveDemo() {
+  return (
+    <div
+      aria-hidden
+      className="absolute left-[26%] top-[21.4%] flex h-[24%] w-[21%] flex-col justify-center gap-[1.1cqw] px-[1.6cqw]"
+    >
+      <span className="self-end rounded-[0.8cqw] bg-[#1c62d6] px-[1.1cqw] py-[0.45cqw] text-[1.45cqw] font-semibold leading-tight text-white">
+        {CORPORATE.teams[0].ask}
+      </span>
+      <span className="grid w-[82%] gap-[0.55cqw] rounded-[0.8cqw] bg-[#ffe7a6] p-[1cqw]">
+        <i className="h-[0.6cqw] w-full rounded-full bg-[#17150f]" />
+        <i className="h-[0.6cqw] w-[88%] rounded-full bg-[#17150f]" />
+        <i className="h-[0.6cqw] w-[60%] rounded-full bg-[#17150f]" />
+      </span>
+    </div>
+  );
+}
 
 export default function App() {
   usePageSeo("home");
   useEffect(() => {
-    trackViewContent("Homepage", "Workshop Lander");
+    trackViewContent("Corporate AI session", "Corporate training");
   }, []);
 
   return (
     <SiteShell current="home">
-      {/* ── Announcement bar ──────────────────────────────────────────── */}
-      <div className="border-b border-border bg-[#16120f] text-[#f4eee4]">
-        <div className="mx-auto max-w-5xl px-4 py-2.5 sm:px-6">
-          <p className="text-center text-[11px] font-bold uppercase tracking-[0.12em] sm:text-xs">
-            {BOOKING_CLOSED ? "Past workshop" : "Offline"}<span className="text-[#e8a090]"> · </span>Salt Lake, Kolkata
-            <span className="text-[#e8a090]"> · </span>Sun {WORKSHOP_DATE_SHORT}
-            <span className="text-[#e8a090]"> · </span>
-            {WORKSHOP_TIME_LABEL}
+      {/* We drive to you. */}
+      <section id="hero" className="scene sc-marigold border-b-0">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pt-9 text-center sm:px-6 sm:pt-12">
+          <h1 className="pop text-[min(10.2vw,5.4rem)]">
+            {CORPORATE.headline[0]}{" "}
+            <br />
+            <Tag tilt={-2} className="mt-1.5">
+              {CORPORATE.headline[1]}
+            </Tag>
+          </h1>
+          <p className="mx-auto mt-5 max-w-md text-balance text-lg font-semibold leading-snug sm:max-w-none sm:text-2xl">
+            {CORPORATE.sub}
           </p>
+          <a href="#quote" className="btn btn-white mt-5 sm:text-2xl">
+            Get a quote <ArrowRight className="size-6" />
+          </a>
         </div>
-      </div>
-
-      {/* ── Hero ──────────────────────────────────────────────────────── */}
-      <section id="hero" className="border-b border-border py-12 sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div className="flex flex-col gap-6">
-              <h1 className="font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                {HERO.lines[0]}
-                <br />
-                <span className="text-primary">{HERO.lines[1]}</span>
-              </h1>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                {HERO.sub}
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <ReserveButton
-                  className="whitespace-nowrap"
-                  label={`Reserve · ${inr(PRICE)}`}
-                />
-                <a
-                  href="#recipe"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border px-6 text-base font-medium"
-                >
-                  See the system <ArrowRight className="size-4" />
-                </a>
-              </div>
-              <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-medium text-muted-foreground">
-                <li>{BOOKING_CLOSED ? "Bookings closed" : `${TOTAL_SEATS} seats`}</li>
-                <li aria-hidden>·</li>
-                <li>Tables of 8</li>
-                <li aria-hidden>·</li>
-                <li>No coding</li>
-              </ul>
-            </div>
-            <div className="mx-auto w-full max-w-[19rem] sm:max-w-[21rem]">
-              <AutomationRun />
-              <ul className="stage-rail" aria-label="The stages">
-                {STAGES.map((stage, i) => (
-                  <li key={stage} className="stage-cell">
-                    <b>{String(i + 1).padStart(2, "0")}</b>
-                    {stage}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-center text-xs text-muted-foreground">
-                What yours looks like by {END_TIME}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── The artifact: five filenames ──────────────────────────────── */}
-      <section
-        id="artifact"
-        className="border-b border-border py-14 sm:py-20"
-        aria-labelledby="artifact-heading"
-      >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <h2
-            id="artifact-heading"
-            className="font-serif text-3xl font-semibold leading-tight text-balance sm:text-4xl"
-          >
-            {ARTIFACTS_HEADING}
-            <span className="text-muted-foreground"> Not a certificate.</span>
-          </h2>
-
-          <ol className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {artifacts.map((a, i) => (
-              <li key={a.spec} className="slate">
-                <div className="slate-head">
-                  <span className="slate-num">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between gap-6 p-4 sm:p-5">
-                  <h3 className="font-serif text-xl font-semibold leading-snug">
-                    {a.title}
-                  </h3>
-                  <p className="gate-term text-muted-foreground">{a.spec}</p>
-                </div>
-              </li>
-            ))}
-            <li className="invite-card flex flex-col justify-between rounded-xl border border-border bg-muted/40 p-5">
-              <p className="font-serif text-xl font-semibold leading-snug">
-                Plus the blueprint.
-              </p>
-              <a
-                href="/workshop"
-                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-primary"
-              >
-                See the full plan <ArrowRight className="size-4" />
-              </a>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      {/* ── Led by ────────────────────────────────────────────────────── */}
-      <section
-        id="lead"
-        className="border-b border-border py-14 sm:py-20"
-        aria-labelledby="lead-heading"
-      >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-9">
-            <img
-              src={LEAD.photo}
-              alt=""
-              width={144}
-              height={144}
-              loading="lazy"
-              className="size-36 shrink-0 rounded-2xl object-cover"
-              style={{ objectPosition: LEAD.photoPosition }}
-            />
-            <div className="max-w-2xl">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
-                Led by
-              </p>
-              <h2
-                id="lead-heading"
-                className="font-serif text-3xl font-semibold leading-tight sm:text-4xl"
-              >
-                {LEAD.name}
-              </h2>
-              <p className="mt-2 text-base font-medium">
-                {LEAD.role}, {LEAD.org}
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                {LEAD.bio}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── The system ────────────────────────────────────────────────── */}
-      <KitchenRule />
-
-      {/* ── The run: a time rail ──────────────────────────────────────── */}
-      <section
-        id="run"
-        className="border-t border-border py-14 sm:py-20"
-        aria-labelledby="run-heading"
-      >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <h2
-            id="run-heading"
-            className="font-serif text-3xl font-semibold leading-tight sm:text-4xl"
-          >
-            {RUN_HEADING}
-          </h2>
-          <RunRail className="mt-9" />
-          <p className="mt-5 text-base text-muted-foreground">
-            {FINISH_LINE}
-          </p>
-        </div>
-      </section>
-
-      {/* ── The room, as numbers ──────────────────────────────────────── */}
-      <section
-        className="border-t border-border bg-muted/30 py-14 sm:py-20"
-        aria-labelledby="room-heading"
-      >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-            <div>
-              <h2
-                id="room-heading"
-                className="font-serif text-3xl font-semibold leading-tight text-balance sm:text-4xl"
-              >
-                A captain at every table.
-              </h2>
-              <dl className="mt-8 grid grid-cols-3 gap-4">
-                {[
-                  [TOTAL_SEATS, "seats"],
-                  ["8", "per table"],
-                  ["3", "hosts"],
-                ].map(([n, label]) => (
-                  <div key={label}>
-                    <dt className="font-serif text-5xl font-semibold leading-none text-primary sm:text-6xl">
-                      {n}
-                    </dt>
-                    <dd className="mt-2 text-sm text-muted-foreground">
-                      {label}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="flex flex-wrap items-center gap-5">
-              {hosts.map((h) => (
-                <div key={h.name} className="flex items-center gap-3">
-                  <img
-                    src={h.src}
-                    alt={h.name}
-                    width={52}
-                    height={52}
-                    loading="lazy"
-                    className="size-13 rounded-full object-cover"
-                    style={{ objectPosition: h.pos, height: 52, width: 52 }}
-                  />
-                  <div>
-                    <p className="text-sm font-semibold">{h.name}</p>
-                    {h.name === LEAD.name && (
-                      <p className="text-xs text-muted-foreground">
-                        Leads this session
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── The door ──────────────────────────────────────────────────── */}
-      <section
-        className="border-t border-border py-14 sm:py-20"
-        aria-labelledby="door-heading"
-      >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <h2
-            id="door-heading"
-            className="font-serif text-3xl font-semibold leading-tight sm:text-4xl"
-          >
-            Worth your Sunday?
-          </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <ul className="door door-in flex flex-col gap-3">
-              {BELONG.map((line) => (
-                <li key={line} className="flex gap-3 text-base leading-snug">
-                  <Check className="mt-0.5 size-5 shrink-0 text-primary" />
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <ul className="door flex flex-col gap-3 text-muted-foreground">
-              {STAY_HOME.map((line) => (
-                <li key={line} className="flex gap-3 text-base leading-snug">
-                  <Minus className="mt-0.5 size-5 shrink-0 opacity-50" />
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Ticket ────────────────────────────────────────────────────── */}
-      <section
-        id="ticket"
-        className="border-t border-border bg-muted/30 py-14 sm:py-20"
-        aria-labelledby="ticket-heading"
-      >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="invite-card rounded-2xl border border-border bg-card p-6 text-card-foreground sm:p-9">
-            {BOOKING_CLOSED ? (
-              <h2 id="ticket-heading" className="font-serif text-4xl font-semibold">Bookings closed</h2>
-            ) : <p className="flex flex-wrap items-baseline gap-3">
-              <span
-                id="ticket-heading"
-                className="font-serif text-5xl font-semibold text-primary sm:text-6xl"
-              >
-                {inr(PRICE)}
-              </span>
-              <span className="text-xl text-muted-foreground line-through">
-                {inr(MARKET_VALUE)}
-              </span>
-            </p>}
-            <p className="mt-3 text-base text-muted-foreground">
-              {WORKSHOP_DATE_LABEL} · {WORKSHOP_TIME_LABEL}
-            </p>
-            <div className="mt-7">
-              <ReserveButton
-                className="whitespace-nowrap"
-                label={`Reserve · ${inr(PRICE)}`}
+        <div className="relative mx-auto mt-6 h-[17.5rem] max-w-6xl sm:h-[23rem] lg:h-[21.5rem]" aria-hidden>
+          {crew.map((person, i) => (
+            <div key={person.src} className={cn("absolute bottom-[8%]", person.at)}>
+              <Pic
+                src={person.src}
+                width={person.w}
+                height={person.h}
+                eager
+                className="pop-up h-full w-auto max-w-none"
+                style={{ "--i": i } as CSSProperties}
               />
             </div>
-            {!BOOKING_CLOSED && <ul className="mt-7 flex flex-wrap gap-2 border-t border-border pt-6 text-sm text-muted-foreground">
-              {TICKET_CHIPS.map((chip) => (
-                <li
-                  key={chip}
-                  className="rounded-full border border-border px-3 py-1.5"
+          ))}
+          <div className="absolute inset-x-0 bottom-0 flex justify-center">
+            <Pic
+              src="/pop/taxi.webp"
+              width={814}
+              height={554}
+              eager
+              className="drive-in h-auto w-[16.5rem] sm:w-[25rem] lg:w-[24rem]"
+            />
+          </div>
+        </div>
+        <div className="road absolute inset-x-0 bottom-0 -z-10 h-16 sm:h-20" aria-hidden />
+      </section>
+      <div className="checks" aria-hidden />
+
+      <Fuss />
+
+      {/* Four teams, one task each. */}
+      <Scene bg="sc-cream">
+        <Heading line="Bring us" tag="one team" tone="tag-blue" />
+        <ul data-reveal-children className="mt-24 grid grid-cols-2 gap-x-3 gap-y-24 sm:gap-x-6 lg:grid-cols-4">
+          {CORPORATE.teams.map((team, i) => {
+            const look = teamLook[i];
+            return (
+              <li key={team.name} className="group relative">
+                <p
+                  className="bubble absolute -top-14 left-1/2 z-10 w-[92%] -translate-x-1/2 text-center text-[0.92rem] sm:text-lg"
                 >
-                  {chip}
-                </li>
-              ))}
-            </ul>}
+                  {team.ask}
+                </p>
+                <div className="slab overflow-hidden">
+                  <div className={cn("relative isolate h-64 overflow-hidden sm:h-80", look.bg)}>
+                    <Pic
+                      src={look.src}
+                      width={look.w}
+                      height={look.h}
+                      className="absolute left-1/2 top-6 h-[125%] w-auto max-w-none -translate-x-1/2 transition-transform duration-300 group-hover:-translate-y-2"
+                    />
+                  </div>
+                </div>
+                <h3 className="relative -mt-6 flex justify-center">
+                  <Tag tone={look.tone} tilt={i % 2 ? 2 : -2} className="text-center text-[1.05rem] sm:text-2xl">
+                    {team.name}
+                  </Tag>
+                </h3>
+                <p className="mt-3 text-balance text-center text-sm font-medium leading-snug sm:text-base">
+                  {team.covers.split(", ").map((task, n, all) => (
+                    <Fragment key={task}>
+                      <span className="whitespace-nowrap">
+                        {task}
+                        {n < all.length - 1 && ","}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </Scene>
+
+      {/* The session. */}
+      <Scene bg="sc-paper">
+        <Heading line="Half a day" tag="At your place" tone="tag-green" />
+        <div className="mt-10 flex justify-center">
+          <dl className="hud">
+            {CORPORATE.facts.map((fact) => (
+              <div key={fact.label} className="flex gap-2">
+                <dt>{fact.label}</dt>
+                <dd>
+                  <b>{fact.value}</b>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <Win title="your_office.exe" className="mx-auto mt-9 max-w-4xl">
+          <div className="relative [container-type:inline-size]">
+            <Pic
+              src="/pop/demo.webp"
+              alt="Illustration: an office team watching a live AI demo on a big screen, with chai on the table"
+              width={1280}
+              height={720}
+              className="h-auto w-full"
+            />
+            <LiveDemo />
+          </div>
+        </Win>
+        <ol className="relative z-10 mx-auto -mt-5 grid max-w-5xl gap-3 sm:grid-cols-3">
+          {CORPORATE.steps.map((step, i) => (
+            <li key={step} className="slab flex items-center gap-3 px-4 py-3 text-lg font-semibold leading-tight">
+              <span className="font-display font-extrabold text-4xl leading-none text-[#cf2230]">{i + 1}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </Scene>
+
+      {/* What stays when we leave. */}
+      <Scene bg="sc-mat">
+        <Heading light line="We leave." tag="This stays" tone="tag-gold" />
+        <ul data-reveal-children className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+          {CORPORATE.takeaways.map((item, i) => (
+            <li key={item} className="flex flex-col items-center justify-end gap-4 text-center">
+              <Pic
+                src={kept[i].src}
+                width={kept[i].w}
+                height={kept[i].h}
+                className={cn("h-40 w-auto object-contain sm:h-60", kept[i].tilt)}
+              />
+              <p className="flex min-h-[3.6em] items-start justify-center text-balance font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">
+                {item}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Scene>
+
+      <Scene bg="sc-gingham">
+        <h2 className="pop text-center text-[2.1rem] sm:text-6xl">
+          <span className="whitespace-nowrap">1 AI engineer.</span>{" "}
+          <span className="whitespace-nowrap">1 growth lead.</span>{" "}
+          <span className="whitespace-nowrap">1 caterer.</span>
+          <br />
+          <Tag className="mt-2">Zero jargon</Tag>
+        </h2>
+        <Cast className="mt-12" />
+      </Scene>
+
+      <Scene bg="sc-sky">
+        <Heading line="Every Friday" tag="Subham asks, Yogesh answers" tone="tag-ink" />
+        <div className="mt-8">
+          <Reels />
+        </div>
+        <div className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
+          <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="btn px-5">
+            <Instagram className="size-6" /> Instagram
+          </a>
+          <a href={BRAND.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-white px-5">
+            <Youtube className="size-6" /> YouTube
+          </a>
+        </div>
+      </Scene>
+
+      {/* Real photographs only in this one. */}
+      <Scene bg="sc-stripes">
+        <Heading light line="Our workshops" tag="So far" tone="tag-ink" />
+        <PastWorkshops className="mt-12" />
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <Print {...junePhotos[0]} tilt={-1.5} className="col-span-2 aspect-[4/3]" />
+          <Print {...junePhotos[1]} tilt={2} className="aspect-[3/4] lg:aspect-auto" />
+          <Print {...junePhotos[2]} tilt={-2} className="aspect-[3/4] lg:aspect-auto" />
+        </div>
+        <div className="mt-10 text-center">
+          <a href="/room" className="btn">
+            June 2026, in photos <ArrowRight className="size-5" />
+          </a>
+        </div>
+      </Scene>
+
+      <section id="quote" className="scene sc-sky border-b-0">
+        <div
+          className="absolute inset-x-0 bottom-0 -z-10 h-80 bg-[url(/pop/city.webp)] bg-cover bg-bottom [mask-image:linear-gradient(transparent,#000_45%)] sm:h-[36rem]"
+          aria-hidden
+        />
+        <div className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 sm:pb-32 sm:pt-20">
+          <Heading line="Your office?" tag="Get a quote" />
+          <div className="mt-9 grid items-end gap-6 md:grid-cols-[1.7fr_1fr]">
+            <QuoteForm />
+            <Pic
+              src="/pop/letterbox.webp"
+              width={490}
+              height={778}
+              className="mx-auto h-auto w-52 md:w-full md:max-w-sm"
+            />
           </div>
         </div>
       </section>
 
-      {/* ── Getting there ─────────────────────────────────────────────────
-          The accordion below is also the home page's FAQ structured data, so
-          these questions have to be on the page. */}
-      <section
-        id="getting-there"
-        className="border-t border-border py-14 sm:py-20"
-        aria-labelledby="getting-there-heading"
-      >
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="grid gap-9 lg:grid-cols-[1fr_1.2fr]">
-            <div>
-              <h2
-                id="getting-there-heading"
-                className="font-serif text-3xl font-semibold leading-tight sm:text-4xl"
-              >
-                Getting there.
-              </h2>
-              <address className="mt-5 not-italic text-base leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">
-                  {LOCAL.venueName}
-                </span>
-                <br />
-                {LOCAL.areaLine}
-                <br />
-                Doors {WORKSHOP_DOOR_LABEL}
-              </address>
-              <a
-                href={LOCAL.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border px-5 text-sm font-semibold"
-              >
-                <MapPin className="size-4" /> Google Maps
-              </a>
-            </div>
-            <div className="flex flex-col">
-              {workshopContent.localFaqs.map((faq) => (
-                <details key={faq.q} className="border-b border-border py-4">
-                  <summary className="cursor-pointer text-base font-semibold leading-snug">
-                    {faq.q}
-                  </summary>
-                  <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-              <a
-                href="/answers"
-                className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary"
-              >
-                Everything else <ArrowRight className="size-4" />
-              </a>
-            </div>
-          </div>
+      <Scene bg="sc-marigold" className="max-w-3xl">
+        <Heading line="Quick answers" />
+        <div className="mt-9">
+          <Faqs items={CORPORATE.faqs} />
         </div>
-      </section>
+      </Scene>
     </SiteShell>
   );
 }

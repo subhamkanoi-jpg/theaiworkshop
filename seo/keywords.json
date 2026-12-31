@@ -2,7 +2,7 @@
   "domain": "https://theaiworkshop.in",
   "country": "IN",
   "city": "Kolkata",
-  "businessName": "The AI Workshop",
+  "businessName": "The Indian AI Workshop",
   "devices": ["mobile", "desktop"],
   "keywords": [
     { "keyword": "AI workshop Kolkata", "tags": ["primary", "local", "map-pack"] },

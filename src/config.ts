@@ -10,9 +10,13 @@ export const BOOKING_CLOSED =
   Date.now() >= bookingCutoff;
 export const BOOKING_LINK_LABEL = BOOKING_CLOSED ? "Ask about the next workshop" : "Reserve your seat";
 
+/** The name, handles and links used on every page, email and schema node. */
+export const BRAND = workshop.brand;
+/** The half-day session for companies: everything the home page sells. */
+export const CORPORATE = workshop.corporate;
+
 export const WORKSHOP_AMOUNT = workshop.amountPaise;
 export const PRICE = workshop.price;
-export const MARKET_VALUE = workshop.marketValue;
 export const TOTAL_SEATS = workshop.totalSeats;
 export const WORKSHOP_DATE_LABEL = workshop.dateLabel;
 export const WORKSHOP_DATE_ISO = workshop.dateIso;
@@ -59,7 +63,6 @@ export const WORKSHOP_DAY_MONTH =
 export const WORKSHOP_MONTH = ISO_MONTH
   ? MONTHS_LONG[ISO_MONTH - 1]
   : workshop.dateLabel;
-export const WORKSHOP_DOOR_LABEL = workshop.doorLabel;
 export const WORKSHOP_TIME_LABEL = workshop.timeLabel;
 export const WORKSHOP_DURATION_LABEL = workshop.durationLabel;
 export const WORKSHOP_TITLE = workshop.title;
@@ -71,8 +74,6 @@ export const WORKSHOP_SLUG = workshop.slug;
 export const WORKSHOP_WEEKDAY = workshop.dateLabel.split(",")[0];
 export const BRING_LABEL = workshop.bringLabel;
 
-export const SAVINGS = MARKET_VALUE - PRICE;
-export const SAVINGS_PCT = Math.round((SAVINGS / MARKET_VALUE) * 100);
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 export const WHATSAPP_URL = workshop.whatsappWorkshop;
@@ -103,18 +104,12 @@ export const BRING_SHORT = workshop.bringShort;
 
 /** Page copy that changes with every workshop. Pages read it from here so the
  *  next workshop is an edit to workshop.json, not to six components. */
-export const HERO = workshop.hero;
-export const STAGES = workshop.stages;
 export const ARTIFACTS_HEADING = workshop.artifactsHeading;
 export const RUN = workshop.run;
 export const RUN_HEADING = workshop.runHeading;
-export const FINISH_LINE = workshop.finishLine;
-export const BELONG = workshop.belong;
-export const STAY_HOME = workshop.stayHome;
 export const DO_NOT_BRING = workshop.doNotBring;
 export const TICKET_CHIPS = workshop.ticketChips;
 export const TICKET_NOTE = workshop.ticketNote;
-export const CAPTAIN_TASK = workshop.captainTask;
 export const PREP = workshop.prep;
 export const SHARE = workshop.share;
 
@@ -122,7 +117,17 @@ export const SHARE = workshop.share;
 export const LEAD = workshop.lead;
 
 export const hosts = [
-  { name: "Yogesh Kanoi", src: "/yogesh.jpg", pos: "center 15%" },
-  { name: "Neeraj Kanoi", src: "/neeraj.jpg", pos: "center 12%" },
-  { name: "Subham Kanoi", src: "/subham.jpg", pos: "center 10%" },
+  { name: "Yogesh Kanoi", src: "/yogesh.jpg", pos: "center 15%", role: "AI engineer", cut: "/pop/yogesh.webp" },
+  { name: "Neeraj Kanoi", src: "/neeraj.jpg", pos: "center 12%", role: `${LEAD.role}, ${LEAD.org}`, cut: "/pop/neeraj.webp" },
+  { name: "Subham Kanoi", src: "/subham.jpg", pos: "center 10%", role: "Kolkata caterer", cut: "/pop/subham.webp" },
+] as const;
+
+/** Real photographs from the June 2026 workshop. Illustrated scenes are never
+ *  listed here, so nothing drawn can be mistaken for a session we ran. */
+export const junePhotos = [
+  { src: "/meetup1/group-selfie.jpg", alt: "Hosts and participants around the table at the June 2026 workshop" },
+  { src: "/meetup1/glimpse-1.jpg", alt: "A live walkthrough on the big screen, June 2026" },
+  { src: "/meetup1/hosts-trio.jpg", alt: "The three hosts at the June 2026 workshop" },
+  { src: "/meetup1/glimpse-2.jpg", alt: "The room mid-session with laptops open, June 2026" },
+  { src: "/meetup1/glimpse-4.jpg", alt: "Participants at work around the table, June 2026" },
 ] as const;

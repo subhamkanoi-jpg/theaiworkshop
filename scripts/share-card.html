@@ -1,143 +1,45 @@
 <!doctype html>
-<html lang="en">
+<!--
+  Source for public/assets/og-the-indian-ai-workshop.jpg, the share image for
+  the site. Render with: node scripts/render-brand.mjs   (Playwright, 1200x630)
+  Same marigold sunburst, cast and taxi as the top of the home page.
+-->
+<html>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The AI Workshop — September invitation artwork</title>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Saira+Stencil+One&display=block" rel="stylesheet" />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600;700&display=swap");
-      :root {
-        --paper: #faf8f5;
-        --ink: #29221d;
-        --brand: #b54732;
-        --muted: #716a64;
-        --surface: #fff;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
+      * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
-        margin: 0;
-        width: 1200px;
-        height: 630px;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: Inter, sans-serif;
+        position: relative; width: 1200px; height: 630px; overflow: hidden;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; color: #17150f;
+        background: repeating-conic-gradient(from 0deg at 50% 62%, #f5a800 0 9deg, #ffc437 9deg 18deg);
       }
-      main {
-        height: 630px;
-        display: grid;
-        grid-template-columns: 740px 460px;
+      .board {
+        position: absolute; left: 50%; top: 26px; transform: translateX(-50%); white-space: nowrap; padding: 9px 16px 8px; border-radius: 10px;
+        background: #23231f; box-shadow: 0 0 0 7px #7c1325; color: #ece6d6;
+        font: 400 27px/1 "Saira Stencil One", sans-serif; letter-spacing: 0.03em;
       }
-      .copy {
-        padding: 48px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+      .board b { color: #f29a1f; font-weight: 400; }
+      h1 { position: absolute; inset: 88px 0 auto; text-align: center; font-size: 80px; line-height: 0.98; text-transform: uppercase; }
+      .pop { color: #17150f; -webkit-text-stroke: 14px #fff; paint-order: stroke fill; filter: drop-shadow(0 5px 0 rgba(23, 21, 15, 0.28)); }
+      .tag {
+        display: inline-block; margin-top: 2px; padding: 12px 28px 2px; color: #fff; background: #cf2230;
+        border: 6px solid #fff; border-radius: 16px; transform: rotate(-2deg); box-shadow: 0 7px 0 rgba(23, 21, 15, 0.35);
       }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 22px;
-        font-weight: 700;
-      }
-      .brand img {
-        width: 42px;
-        height: 42px;
-      }
-      .eyebrow {
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--brand);
-      }
-      h1 {
-        margin: 16px 0;
-        font:
-          600 52px/1.06 Fraunces,
-          Georgia,
-          serif;
-        letter-spacing: -1.5px;
-      }
-      .description {
-        max-width: 610px;
-        font-size: 23px;
-        line-height: 1.5;
-        margin: 16px 0;
-        color: var(--muted);
-      }
-      .facts {
-        font-size: 21px;
-        line-height: 1.6;
-        font-weight: 600;
-      }
-      .url {
-        margin-top: 12px;
-        color: var(--brand);
-        font-size: 17px;
-        font-weight: 600;
-      }
-      figure {
-        margin: 0;
-        background: var(--ink);
-        color: var(--paper);
-        display: flex;
-        flex-direction: column;
-      }
-      .photo {
-        width: 460px;
-        height: 400px;
-        object-fit: cover;
-      }
-      figcaption {
-        padding: 30px;
-        font-size: 25px;
-        line-height: 1.4;
-      }
-      figcaption small {
-        display: block;
-        margin-top: 15px;
-        font-size: 15px;
-        line-height: 1.5;
-      }
+      .road { position: absolute; inset: auto 0 0; height: 84px; background: #2b2a26; border-top: 6px solid #fff; }
+      .road::after { content: ""; position: absolute; inset: 32px 0 auto; height: 8px; background: repeating-linear-gradient(90deg, #ffc437 0 58px, transparent 58px 104px); }
+      img { position: absolute; bottom: 24px; width: auto; }
     </style>
   </head>
   <body>
-    <main>
-      <div class="copy">
-        <div class="brand">
-          <img src="/favicon.svg" alt="" />The AI Workshop
-        </div>
-        <div>
-          <p class="eyebrow">NO CODE. REAL WORK. IN PERSON.</p>
-          <h1>Build Your AI<br />Follow-up Assistant</h1>
-          <p class="description">
-            Rough notes → clear next steps<br />and a message you can review and
-            send.
-          </p>
-        </div>
-        <div>
-          <div class="facts">
-            Sunday, 27 September 2026<br />11 AM–2 PM · Salt Lake, Kolkata ·
-            ₹799
-          </div>
-          <div class="url">theaiworkshop.in/workshop</div>
-        </div>
-      </div>
-      <figure>
-        <img
-          class="photo"
-          src="/meetup1/group-selfie.jpg"
-          alt="Participants at the June 2026 AI Workshop"
-        />
-        <figcaption>
-          One real project.<br />One useful Sunday.<small
-            >For non-techie professionals & business owners.<br />Photo from our
-            first workshop · June 2026</small
-          >
-        </figcaption>
-      </figure>
-    </main>
+    <div class="road"></div>
+    <img src="../public/pop/finance.webp" style="left: 40px; height: 292px" alt="" />
+    <img src="../public/pop/hr.webp" style="left: 236px; height: 296px" alt="" />
+    <img src="../public/pop/support.webp" style="right: 218px; height: 296px" alt="" />
+    <img src="../public/pop/sales.webp" style="right: 36px; height: 292px" alt="" />
+    <img src="../public/pop/taxi.webp" style="left: 50%; bottom: 12px; height: 262px; transform: translateX(-50%)" alt="" />
+    <h1><span class="pop">AI for your team,</span><br /><span class="tag">minus the fuss</span></h1>
+    <div class="board">THE <b>INDIAN</b> AI WORKSHOP</div>
   </body>
 </html>

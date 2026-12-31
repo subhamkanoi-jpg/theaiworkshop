@@ -1,10 +1,50 @@
-# About The AI Workshop | Offline AI for Non-Techies
+# About Us | The Indian AI Workshop
 
-An offline space for non-techies to put AI to work, one real use-case project at a time. Based in Salt Lake, Kolkata, and hosted by Yogesh, Neeraj, and Subham Kanoi.
+Yogesh, Neeraj and Subham Kanoi run The Indian AI Workshop in Kolkata. AI sessions for company teams, Sunday workshops, and @theindianaiworkshop on Instagram and YouTube.
 
-Sunday, 25 October 2026, 12:00 PM – 4:00 PM. Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.
+## For companies
+
+A half-day AI session at your office in Kolkata. We come to your office. We show it live. Your team asks anything.
+
+- Sales & marketing: Proposals, follow-ups, campaigns
+- HR & admin: Job posts, policies, onboarding
+- Finance & operations: Reports, Excel, vendor mails, SOPs
+- Customer support: Replies, FAQs, complaint notes
+
+Your team keeps:
+
+- A prompt sheet for your team
+- The slides or a recording
+- Do’s and don’ts on data
+- Follow-up support
+
+Ask for a quote: https://theaiworkshop.in/#quote or +91 98307 15557.
+
+## Sunday workshops
+
+Build Your First AI Automation: Leads, Emails and a Bot. Sunday, 25 October 2026, 12:00 PM – 4:00 PM. Salt Lake, Kolkata. Bookings closed. The next workshop date has not been announced.
 
 Our first workshop in June 2026 was about making websites and hosting them; in September 2026 the session was AI video ads. Each workshop stands alone; no earlier session is required.
+
+### Where does it happen?
+
+At your office, in and around Kolkata. We come to you.
+
+### How long does it take?
+
+Half a day: three to four hours, with one team.
+
+### Does everyone need a laptop?
+
+No. It is mostly live demos and questions.
+
+### What do we keep afterwards?
+
+A prompt sheet for your team, the slides or a recording, a list of do’s and don’ts on data, and follow-up support.
+
+### What does it cost?
+
+It depends on the size of your team. Send us your number and we call you back with a quote.
 
 ### Who is leading it?
 

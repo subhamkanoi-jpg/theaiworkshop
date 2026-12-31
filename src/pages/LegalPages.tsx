@@ -1,12 +1,12 @@
 import { useEffect, type ReactNode } from "react";
-import { BOOKING_LINK_LABEL } from "@/config";
-import { Logo } from "@/components/Logo";
-import { ScrollButtons } from "@/components/ScrollToTop";
+import { PageHero } from "@/components/PageHero";
+import { SiteShell } from "@/components/SiteChrome";
+import { Pic, Scene } from "@/components/pop";
 import {
+  BRAND,
   PHONE_DISPLAY,
-  PHONE_TEL,
-  SUPPORT_EMAIL,
   PRICE,
+  SUPPORT_EMAIL,
   WORKSHOP_ARTIFACT,
   WORKSHOP_DATE_LABEL,
   WORKSHOP_DURATION_LABEL,
@@ -16,68 +16,51 @@ import {
 function LegalLayout({
   title,
   updated,
+  picture,
   children,
 }: {
   title: string;
   updated: string;
+  picture: ReactNode;
   children: ReactNode;
 }) {
   useEffect(() => {
-    document.title = `${title}. The AI Workshop`;
+    document.title = `${title} | ${BRAND.name}`;
   }, [title]);
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-lg">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 flex h-14 sm:h-16 items-center justify-between">
-          <a href="/" className="flex items-center">
-            <Logo iconClassName="h-9 w-auto" textClassName="text-xl" />
-          </a>
-          <a href="/book" className="text-sm font-medium text-[#c8553d] min-h-11 inline-flex items-center">
-            {BOOKING_LINK_LABEL}
-          </a>
+    <SiteShell sticky={false}>
+      <PageHero bg="sc-marigold" crumb={title} line={title} picture={picture}>
+        <p className="font-semibold">Last updated {updated}</p>
+      </PageHero>
+      <Scene bg="sc-paper" className="max-w-4xl">
+        <div className="slab space-y-7 p-5 leading-relaxed sm:p-10">
+          {children}
         </div>
-      </header>
-
-      <main className="mx-auto max-w-3xl px-4 sm:px-6 py-12 sm:py-16">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c8553d] mb-3">
-          The AI Workshop
-        </p>
-        <h1 className="font-serif text-[2.15rem] sm:text-4xl font-semibold tracking-tight text-foreground">{title}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Last updated {updated}</p>
-        <div className="mt-8 space-y-6 text-[15px] leading-relaxed text-foreground/90">{children}</div>
-      </main>
-
-      <footer className="border-t border-border bg-muted/30">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <a href="/" className="hover:text-foreground">Home</a>
-          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            <a href="/privacy" className="hover:text-foreground">Privacy</a>
-            <a href="/terms" className="hover:text-foreground">Terms</a>
-            <a href="/refund" className="hover:text-foreground">Refunds</a>
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-foreground">{SUPPORT_EMAIL}</a>
-            <a href={`tel:${PHONE_TEL}`} className="hover:text-foreground">{PHONE_DISPLAY}</a>
-          </div>
-        </div>
-      </footer>
-      <ScrollButtons />
-    </div>
+      </Scene>
+    </SiteShell>
   );
 }
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <section>
-    <h2 className="font-serif text-2xl font-semibold text-foreground mb-2">{title}</h2>
+    <h2 className="mb-2 text-2xl">{title}</h2>
     {children}
   </section>
 );
 
+const prop = "mx-auto h-44 w-auto sm:h-64";
+
 export function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy policy" updated="16 August 2026">
+    <LegalLayout
+      title="Privacy policy"
+      updated="31 December 2026"
+      picture={<Pic src="/pop/clipboard.webp" width={326} height={410} eager className={prop} />}
+    >
       <p>
-        This policy describes how The AI Workshop (&quot;we&quot;) handles personal information when you
-        use theaiworkshop.in or book a seat.
+        This policy describes how {BRAND.name} (&quot;we&quot;) handles personal information when you
+        use theaiworkshop.in, ask for a quote or book a seat.
       </p>
       <Section title="What we collect">
         <p>
@@ -85,9 +68,13 @@ export function PrivacyPage() {
           online, Razorpay also processes your payment details, we never see or store card or UPI
           credentials.
         </p>
+        <p className="mt-3">
+          When you ask for a quote we collect your name, phone number, company and team size.
+        </p>
       </Section>
       <Section title="How we use it">
         <ul className="list-disc pl-5 space-y-1">
+          <li>Call you back with the quote you asked for</li>
           <li>Confirm your booking and send workshop details</li>
           <li>Share the venue and reminders on email and WhatsApp</li>
           <li>Account for seats and payments</li>
@@ -96,7 +83,8 @@ export function PrivacyPage() {
       </Section>
       <Section title="Who we share it with">
         <p>
-          Razorpay processes online payments. We send confirmation mail through Gmail SMTP. After
+          Razorpay processes online payments. Quote requests and booking
+          confirmations are sent through Gmail. After
           you book we invite you to a WhatsApp group for this workshop. We do not sell your data.
         </p>
       </Section>
@@ -108,7 +96,7 @@ export function PrivacyPage() {
       </Section>
       <Section title="How long we keep it">
         <p>
-          Registration records are kept for this workshop and reasonable follow-up (typically up to
+          Registration records and quote requests are kept for reasonable follow-up (typically up to
           24 months), then deleted or anonymised unless the law requires otherwise.
         </p>
       </Section>
@@ -124,7 +112,11 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <LegalLayout title="Terms of use" updated="19 October 2026">
+    <LegalLayout
+      title="Terms of use"
+      updated="19 October 2026"
+      picture={<Pic src="/pop/police.webp" width={346} height={875} eager className={prop} />}
+    >
       <p>
         By reserving a seat you agree to these terms. The workshop is an in-person, beginner-friendly
         session in Salt Lake, Kolkata.
@@ -171,7 +163,11 @@ export function TermsPage() {
 
 export function RefundPage() {
   return (
-    <LegalLayout title="Refund policy" updated="16 August 2026">
+    <LegalLayout
+      title="Refund policy"
+      updated="16 August 2026"
+      picture={<Pic src="/pop/letterbox.webp" width={490} height={778} eager className={prop} />}
+    >
       <Section title="Online payments">
         <p>
           Full refund of {inr(PRICE)} if you email {SUPPORT_EMAIL} at least 48 hours before the

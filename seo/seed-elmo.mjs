@@ -1,5 +1,5 @@
 /**
- * Seeds [Elmo](https://github.com/elmohq/elmo) with The AI Workshop brand,
+ * Seeds [Elmo](https://github.com/elmohq/elmo) with The Indian AI Workshop brand,
  * aliases, competitors and tracking prompts. Does not clone Elmo.
  *
  *   npm install -g @elmohq/cli

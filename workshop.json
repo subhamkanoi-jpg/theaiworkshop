@@ -1,12 +1,102 @@
 {
   "slug": "ai-automation-leads-emails-bot",
   "origin": "https://theaiworkshop.in",
+  "brand": {
+    "name": "The Indian AI Workshop",
+    "handle": "theindianaiworkshop",
+    "instagram": "https://www.instagram.com/theindianaiworkshop/",
+    "youtube": "https://www.youtube.com/@theindianaiworkshop",
+    "formerName": "The AI Workshop",
+    "line": "Curiosity required. Anxiety optional."
+  },
+  "corporate": {
+    "headline": [
+      "AI for your team,",
+      "minus the fuss"
+    ],
+    "sub": "A half-day AI session at your office in Kolkata.",
+    "facts": [
+      {
+        "label": "Time",
+        "value": "3–4 hrs"
+      },
+      {
+        "label": "Team",
+        "value": "1"
+      },
+      {
+        "label": "Laptops",
+        "value": "0"
+      }
+    ],
+    "steps": [
+      "We come to your office",
+      "We show it live",
+      "Your team asks anything"
+    ],
+    "teams": [
+      {
+        "name": "Sales & marketing",
+        "ask": "Draft this proposal.",
+        "covers": "Proposals, follow-ups, campaigns"
+      },
+      {
+        "name": "HR & admin",
+        "ask": "Write this job post.",
+        "covers": "Job posts, policies, onboarding"
+      },
+      {
+        "name": "Finance & operations",
+        "ask": "Clean up this Excel.",
+        "covers": "Reports, Excel, vendor mails, SOPs"
+      },
+      {
+        "name": "Customer support",
+        "ask": "Sum up these complaints.",
+        "covers": "Replies, FAQs, complaint notes"
+      }
+    ],
+    "takeaways": [
+      "A prompt sheet for your team",
+      "The slides or a recording",
+      "Do’s and don’ts on data",
+      "Follow-up support"
+    ],
+    "teamSizes": [
+      "Under 10",
+      "10–25",
+      "26–50",
+      "Over 50"
+    ],
+    "faqs": [
+      {
+        "q": "Where does it happen?",
+        "a": "At your office, in and around Kolkata. We come to you."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "Half a day: three to four hours, with one team."
+      },
+      {
+        "q": "Does everyone need a laptop?",
+        "a": "No. It is mostly live demos and questions."
+      },
+      {
+        "q": "What do we keep afterwards?",
+        "a": "A prompt sheet for your team, the slides or a recording, a list of do’s and don’ts on data, and follow-up support."
+      },
+      {
+        "q": "What does it cost?",
+        "a": "It depends on the size of your team. Send us your number and we call you back with a quote."
+      }
+    ]
+  },
   "number": 4,
   "chapter": "Let it run",
   "title": "Build Your First AI Automation: Leads, Emails and a Bot",
   "artifact": "One automation running for your own business — lead capture, an AI-written first reply, a three-email follow-up and a FAQ bot — plus the brief, prompts and blueprint to build the next one",
   "description": "Walk in with the questions your customers keep asking. Walk out at 4:00 PM with an automation running for your business: every new enquiry gets a personal AI-written reply within the hour, three follow-up emails that stop once the lead replies, and a Telegram bot that answers from your own price list. Four hours, offline, no coding.",
-  "mission": "An offline space for non-techies to put AI to work, one real use-case project at a time.",
+  "mission": "We take the fuss out of AI: half-day sessions for company teams at their office in Kolkata, and hands-on Sunday workshops in Salt Lake.",
   "amountPaise": 69900,
   "price": 699,
   "marketValue": 4999,
@@ -31,13 +121,22 @@
     "org": "Wokelo AI",
     "photo": "/neeraj.jpg",
     "photoPosition": "center 12%",
-    "bio": "Neeraj is the solo growth lead at Wokelo AI. With no team under him, he is building Wokelo’s growth funnel single-handedly, with AI doing the work a team would. On 25 October he shows how that works, then builds a smaller version with you, for your business."
+    "bio": "Neeraj is the solo growth lead at Wokelo AI. With no team under him, he is building Wokelo’s growth funnel single-handedly, with AI doing the work a team would."
   },
   "hero": {
-    "lines": ["Stop replying by hand.", "Leave with a machine that follows up."],
+    "lines": [
+      "Stop replying by hand.",
+      "Leave with a machine that follows up."
+    ],
     "sub": "Four hours. Five parts. One automation, running."
   },
-  "stages": ["Brief", "Capture", "AI reply", "Follow-up", "Bot"],
+  "stages": [
+    "Brief",
+    "Capture",
+    "AI reply",
+    "Follow-up",
+    "Bot"
+  ],
   "artifactsHeading": "You leave with five working parts.",
   "artifactSpecs": [
     "Business_Brief.txt",
@@ -48,11 +147,26 @@
   ],
   "runHeading": "The four hours.",
   "run": [
-    { "time": "12:00", "title": "Funnel + brief" },
-    { "time": "12:30", "title": "Lead → AI reply" },
-    { "time": "1:45", "title": "Follow-up sequence" },
-    { "time": "2:45", "title": "FAQ bot" },
-    { "time": "3:30", "title": "Test + switch on" }
+    {
+      "time": "12:00",
+      "title": "Funnel + brief"
+    },
+    {
+      "time": "12:30",
+      "title": "Lead → AI reply"
+    },
+    {
+      "time": "1:45",
+      "title": "Follow-up sequence"
+    },
+    {
+      "time": "2:45",
+      "title": "FAQ bot"
+    },
+    {
+      "time": "3:30",
+      "title": "Test + switch on"
+    }
   ],
   "finishLine": "4:00 PM — it runs without you.",
   "belong": [
@@ -187,26 +301,35 @@
     "body": "Four hours, one working system — brief, lead capture, AI reply, follow-up emails, FAQ bot. Led by Neeraj Kanoi, who is building Wokelo AI’s growth funnel on his own with AI. You walk out with the automation running for your business, plus the blueprint to build the next one. No coding needed."
   },
   "seo": {
-    "updated": "2026-10-19",
-    "homeTitle": "AI Automation Workshop Kolkata | 25 Oct · Salt Lake",
-    "homeOgTitle": "AI Automation Workshop Kolkata · 25 Oct, Salt Lake",
-    "homeHeading": "AI Automation Workshop in Kolkata",
-    "homeDescription": "Build your first AI automation in 4 hours: AI replies to leads, a 3-email follow-up and a FAQ bot. Offline in Salt Lake, Kolkata, 25 Oct 2026. 50 seats.",
+    "updated": "2026-12-31",
+    "homeTitle": "Corporate AI Training in Kolkata | The Indian AI Workshop",
+    "homeOgTitle": "AI for your team, minus the fuss",
+    "homeHeading": "AI for your team, minus the fuss",
+    "homeDescription": "A half-day AI session for your team, at your office in Kolkata. Live demos on real work for sales, HR, finance and support. No laptops needed. Get a quote.",
     "workshopDescription": "Build one AI automation for your business in four hours: lead capture, AI first replies, a three-email follow-up and a Telegram FAQ bot. 25 October 2026, Salt Lake, Kolkata. ₹699. No coding.",
-    "answersDescription": "Practical answers about The AI Workshop: October’s AI automation build, the free tools it runs on, privacy, venue, ticket, and what to bring.",
+    "answersDescription": "Straight answers about our half-day AI sessions for company teams in Kolkata, and about the Sunday workshops in Salt Lake.",
     "bookTail": "Laptop required. No coding background needed.",
     "shareTail": "One automation for your business, built in the room, in four hours.",
     "planHeading": "The four-hour plan",
     "history": "Our first workshop in June 2026 was about making websites and hosting them; in September 2026 the session was AI video ads. Each workshop stands alone; no earlier session is required.",
     "scope": "Participants build one automation for their own business using test leads and their own facts. The build runs on the free tiers of Make, Gemini, Google Sheets, Gmail and Telegram; the ticket does not include paid plans. The session does not buy or scrape email lists, send unsolicited bulk email, or promise sales results. Future workshop topics and dates have not been announced.",
     "personas": [
-      { "id": "owner", "label": "Shop, clinic and service business owners who answer enquiries themselves" },
-      { "id": "freelancer", "label": "Freelancers, coaches and agency owners who lose leads to slow follow-up" },
-      { "id": "marketer", "label": "Marketers and founders with no coding background who want email and bots to run on their own" }
+      {
+        "id": "hr",
+        "label": "HR and L&D managers at Kolkata companies who want employees to start using AI"
+      },
+      {
+        "id": "head",
+        "label": "Founders and department heads whose team has AI tools but rarely opens them"
+      },
+      {
+        "id": "individual",
+        "label": "People with no coding background who want to learn AI in person on a Sunday"
+      }
     ]
   },
   "venue": {
-    "name": "The AI Workshop Hub",
+    "name": "The Indian AI Workshop",
     "streetAddress": "Salt Lake, Sector 1",
     "addressLocality": "Bidhannagar, Kolkata",
     "addressRegion": "West Bengal",

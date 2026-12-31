@@ -62,6 +62,8 @@ _FALLBACK = {
     "phoneTel": "+919830715557",
     "phoneDisplay": "+91 98307 15557",
     "supportEmail": "theaiworkshop.in@gmail.com",
+    "brand": {"name": "The Indian AI Workshop"},
+    "corporate": {"teamSizes": ["Under 10", "10–25", "26–50", "Over 50"]},
 }
 
 
@@ -94,7 +96,9 @@ WORKSHOP_LOCATION = str(W["location"])
 WHATSAPP_URL = str(W["whatsappWorkshop"])
 PHONE_DISPLAY = str(W["phoneDisplay"])
 SUPPORT_EMAIL = str(W["supportEmail"])
-WORKSHOP_TITLE = str(W.get("title") or "The AI Workshop")
+BRAND = str((W.get("brand") or {}).get("name") or "The Indian AI Workshop")
+TEAM_SIZES = [str(t) for t in (W.get("corporate") or {}).get("teamSizes") or []]
+WORKSHOP_TITLE = str(W.get("title") or BRAND)
 BRING_LABEL = str(W.get("bringLabel") or "a phone, a charger, and a free Google account")
 WORKSHOP_SLUG = str(W["slug"])
 # Orders are tagged with slug and date, so a forgotten slug change next month
@@ -267,15 +271,15 @@ def send_confirmation_email(name: str, email: str, pay_at_venue: bool = False) -
 
     safe_name = html.escape(name)
     subject = (
-        f"Seat Reserved! The AI Workshop — {WORKSHOP_DATE_LABEL}"
+        f"Seat Reserved! {BRAND} — {WORKSHOP_DATE_LABEL}"
         if pay_at_venue
-        else f"You're In! The AI Workshop — {WORKSHOP_DATE_LABEL}"
+        else f"You're In! {BRAND} — {WORKSHOP_DATE_LABEL}"
     )
     payment_note = (
         f"<p>Your seat is <strong>reserved</strong> — please bring <strong>₹{PRICE} cash</strong> "
         "to pay at the venue. We'll hold your spot until 15 minutes after the session starts.</p>"
         if pay_at_venue
-        else "<p>Your payment is confirmed and your spot is secured for <strong>The AI Workshop</strong>.</p>"
+        else f"<p>Your payment is confirmed and your spot is secured for <strong>{html.escape(BRAND)}</strong>.</p>"
     )
     prep_items = "\n".join(f"                <li>{html.escape(item)}</li>" for item in PREP)
     weekday = WORKSHOP_DATE_LABEL.split(",")[0]
@@ -293,9 +297,9 @@ def send_confirmation_email(name: str, email: str, pay_at_venue: bool = False) -
     <html>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
         <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2 style="color: #c8553d;">Hey {safe_name}, you're registered!</h2>
+            <h2 style="color: #17150f;">Hey {safe_name}, you're registered!</h2>
             {payment_note}
-            <div style="background: #fdf6f4; border-radius: 8px; padding: 20px; margin: 20px 0;">
+            <div style="background: #fff8e4; border-radius: 8px; padding: 20px; margin: 20px 0;">
                 <p style="margin: 5px 0;"><strong>Date:</strong> {html.escape(WORKSHOP_DATE_LABEL)}</p>
                 <p style="margin: 5px 0;"><strong>Time:</strong> {html.escape(WORKSHOP_TIME_LABEL)} ({html.escape(WORKSHOP_DURATION_LABEL)})</p>
                 <p style="margin: 5px 0;"><strong>Location:</strong> {html.escape(WORKSHOP_LOCATION)} (exact venue shared on WhatsApp)</p>
@@ -304,7 +308,7 @@ def send_confirmation_email(name: str, email: str, pay_at_venue: bool = False) -
             <p><strong>What to bring:</strong> {html.escape(BRING_LABEL)}</p>
 {prep_block}            <p>Join the workshop WhatsApp group — venue, timings and reminders live there:<br>
             <a href="{html.escape(WHATSAPP_URL, quote=True)}">{html.escape(WHATSAPP_URL)}</a></p>
-            <p style="margin-top: 30px;">See you there!<br><strong>Team AI Workshop</strong></p>
+            <p style="margin-top: 30px;">See you there!<br><strong>{html.escape(BRAND)}</strong></p>
             <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
             <p style="font-size: 12px; color: #999;">Questions? Reply to this email or WhatsApp us at {html.escape(PHONE_DISPLAY)}</p>
         </div>
@@ -314,7 +318,7 @@ def send_confirmation_email(name: str, email: str, pay_at_venue: bool = False) -
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = f"The AI Workshop <{smtp_email}>"
+    msg["From"] = f"{BRAND} <{smtp_email}>"
     msg["To"] = email
     msg.attach(MIMEText(html_body, "html"))
     ok = _send(msg, smtp_email, smtp_password, email)
@@ -334,8 +338,8 @@ def send_admin_notification(name: str, email: str, phone: str, payment_id: str =
     <html>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
         <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-            <h2 style="color: #c8553d;">New workshop registration</h2>
-            <div style="background: #fdf6f4; border-radius: 8px; padding: 20px; margin: 16px 0;">
+            <h2 style="color: #17150f;">New workshop registration</h2>
+            <div style="background: #fff8e4; border-radius: 8px; padding: 20px; margin: 16px 0;">
                 <p style="margin: 5px 0;"><strong>Name:</strong> {html.escape(name)}</p>
                 <p style="margin: 5px 0;"><strong>Email:</strong> {html.escape(email)}</p>
                 <p style="margin: 5px 0;"><strong>Phone:</strong> {html.escape(phone)}</p>
@@ -348,7 +352,7 @@ def send_admin_notification(name: str, email: str, phone: str, payment_id: str =
     """
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"New registration: {name}"
-    msg["From"] = f"The AI Workshop <{smtp_email}>"
+    msg["From"] = f"{BRAND} <{smtp_email}>"
     msg["To"] = admin_email
     msg["Reply-To"] = email
     msg.attach(MIMEText(html_body, "html"))
@@ -356,6 +360,41 @@ def send_admin_notification(name: str, email: str, phone: str, payment_id: str =
     if ok:
         print(f"[ADMIN EMAIL] Notified {admin_email} of {name}")
     return ok
+
+
+def send_quote_request(name: str, phone: str, company: str, team_size: str) -> bool:
+    creds = _smtp()
+    if not creds:
+        return False
+    smtp_email, smtp_password = creds
+    admin_email = os.environ.get("ADMIN_EMAIL", SUPPORT_EMAIL)
+
+    rows = "".join(
+        f'<p style="margin: 5px 0;"><strong>{label}:</strong> {html.escape(value)}</p>'
+        for label, value in (
+            ("Company", company),
+            ("Name", name),
+            ("Phone", phone),
+            ("Team size", team_size),
+        )
+    )
+    html_body = f"""\
+    <html>
+    <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+        <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+            <h2 style="color: #17150f;">Quote request</h2>
+            <div style="background: #fff8e4; border-radius: 8px; padding: 20px; margin: 16px 0;">{rows}</div>
+            <p style="font-size: 13px; color: #777;">Sent from the form on theaiworkshop.in. They were told you will call back.</p>
+        </div>
+    </body>
+    </html>
+    """
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = f"Quote request: {company} ({team_size})"
+    msg["From"] = f"{BRAND} <{smtp_email}>"
+    msg["To"] = admin_email
+    msg.attach(MIMEText(html_body, "html"))
+    return _send(msg, smtp_email, smtp_password, admin_email)
 
 
 def confirm_registration(client, order: dict, payment_id: str, pay_at_venue: bool) -> dict:
@@ -397,6 +436,13 @@ class HostRequest(BaseModel):
     phone: str = Field(default="", max_length=24)
     use_case: str = Field(default="", max_length=2000)
     workshop_date: str = Field(default="", max_length=32)
+
+
+class QuoteRequest(BaseModel):
+    name: str = Field(default="", max_length=80)
+    phone: str = Field(default="", max_length=24)
+    company: str = Field(default="", max_length=120)
+    team_size: str = Field(default="", max_length=20)
 
 
 class GaspRequest(BaseModel):
@@ -491,6 +537,28 @@ def become_host(req: HostRequest):
         phone,
         payment_id=f"host {workshop_date}: {use_case[:120]}",
     )
+    return {"ok": True}
+
+
+@app.post("/api/quote")
+def request_quote(req: QuoteRequest):
+    """A company asks for a half-day session. The email is the only record, so
+    an unsent one must reach the visitor as a failure, never as a thank-you."""
+    # Collapsing whitespace also keeps line breaks out of the subject header.
+    name, phone, company = (
+        " ".join(value.split()) for value in (req.name, req.phone, req.company)
+    )
+    if len(name) < 2 or len(company) < 2:
+        raise HTTPException(status_code=400, detail="Please enter your name and company.")
+    if sum(c.isdigit() for c in phone) < 8:
+        raise HTTPException(status_code=400, detail="Please check your phone number.")
+    if req.team_size not in TEAM_SIZES:
+        raise HTTPException(status_code=400, detail="Please pick a team size.")
+    if not send_quote_request(name, phone, company, req.team_size):
+        raise HTTPException(
+            status_code=503,
+            detail=f"That did not go through. Please call us on {PHONE_DISPLAY}.",
+        )
     return {"ok": True}
 
 
@@ -705,11 +773,11 @@ ADMIN_HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Registrations — The AI Workshop</title>
+<title>Registrations — The Indian AI Workshop</title>
 <style>
   body{font-family:system-ui,-apple-system,Arial,sans-serif;margin:0;background:#f8f7fc;color:#1e1b2e}
   .wrap{max-width:960px;margin:0 auto;padding:32px 16px}
-  h1{font-size:22px;margin:0 0 16px} .count{color:#c8553d}
+  h1{font-size:22px;margin:0 0 16px} .count{color:#cf2230}
   table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eee;font-size:14px;white-space:nowrap}
   th{background:#fdf6f4;color:#8a4030;font-weight:600}
@@ -719,7 +787,7 @@ ADMIN_HTML = """<!doctype html>
   .gate{max-width:360px;margin:15vh auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
   label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
   input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px}
-  button{margin-top:12px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:#c8553d;color:#fff;font-weight:600;cursor:pointer}
+  button{margin-top:12px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:#17150f;color:#fff;font-weight:600;cursor:pointer}
   .err{color:#b91c1c;font-size:13px;margin-top:10px}
 </style>
 </head>

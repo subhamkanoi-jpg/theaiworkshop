@@ -1,13 +1,28 @@
 {
-  "name": "The AI Workshop",
-  "description": "An offline space for non-techies to put AI to work, one real use-case project at a time.",
+  "name": "The Indian AI Workshop",
+  "formerly": "The AI Workshop",
+  "description": "We take the fuss out of AI: half-day sessions for company teams at their office in Kolkata, and hands-on Sunday workshops in Salt Lake.",
   "url": "https://theaiworkshop.in",
-  "updated": "2026-10-19",
+  "updated": "2026-12-31",
   "offline_only": true,
   "location": "Salt Lake, Kolkata",
   "contact": {
     "email": "theaiworkshop.in@gmail.com",
     "telephone": "+919830715557"
+  },
+  "channels": [
+    "https://www.instagram.com/theindianaiworkshop/",
+    "https://www.youtube.com/@theindianaiworkshop"
+  ],
+  "company_session": {
+    "what": "A half-day AI session at your office in Kolkata.",
+    "keeps": [
+      "A prompt sheet for your team",
+      "The slides or a recording",
+      "Do’s and don’ts on data",
+      "Follow-up support"
+    ],
+    "price": "On request"
   },
   "last_workshop": {
     "title": "Build Your First AI Automation: Leads, Emails and a Bot",
